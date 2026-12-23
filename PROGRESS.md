@@ -1,8 +1,7 @@
 # Mutation — progress and evidence log
 
-Branch: `mutation-0.1`, committed on top of `a5fad15` ("Add files via upload") and pushed with a pull request
-against `main`, both at the owner's request. **Nothing is merged, tagged, released or installed.** Last updated
-2026-12-23.
+The implementation is on `main`: the owner merged pull request 1 (branch `mutation-0.1`) on 2026-12-23 as merge
+commit `355cf62`. **Nothing is tagged, released or installed.** Last updated 2026-12-23.
 Contract: [Mutation-TDD.md](Mutation-TDD.md). Plan: [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 Decisions: [docs/adr/](docs/adr/). Evidence: [docs/verification/](docs/verification/README.md).
 
@@ -153,6 +152,9 @@ Three earlier runs failed in the Windows job, each one step further than the las
 | `d920040` | ABI smoke step | the step passed `D:\a\_temp` to GNU tar, which reads backslashes in a file name as escapes | the workflow names the directory the POSIX way for tar (`3589aac`) |
 | `3589aac` | release-script tests | `scripts/scrub_evidence.py` crashed on a file on another drive and missed mixed path separators | the script handles both Windows spellings; two new tests (`aba0d9c`) |
 
+After the merge the same workflow ran on `main` at `355cf62` and passed on all three jobs
+([run 51308526136](https://github.com/rawdawg-audio/mutation/actions/runs/51308526136)).
+
 What CI does **not** show: a hardware GPU, an audio device, a real host on Windows, a validator, or the release
 workflow. The benchmark on shared runners is informational.
 
@@ -191,8 +193,8 @@ workflow. The benchmark on shared runners is informational.
    widened to 16 bits; two ordering changes in the adapters (ADR 0001, 0005).
 5. **May the validators be downloaded and run** (`clap-validator`, `pluginval`; build the Steinberg validator)?
 6. **May a branch be pushed so that CI runs** (native Ubuntu and Windows MSVC), and later the release dry run?
-   Answered on 2026-12-23: the branch `mutation-0.1` is pushed and has a pull request, and CI is green on it
-   (section "CI on the pull request"). The release dry run is still not authorized.
+   Answered on 2026-12-23: the branch `mutation-0.1` was pushed, CI went green on its pull request and on `main`
+   after the merge (section "CI on the pull request"). The release dry run is still not authorized.
 7. **Windows host journey:** on which account or isolated profile, if at all.
 8. **Release dry run by default:** a manual dispatch of the release workflow is a dry run unless told otherwise
    (stricter than Attractor's default). Keep or align.
@@ -205,8 +207,8 @@ workflow. The benchmark on shared runners is informational.
 
 ## Next concrete action
 
-1. Owner: review the pull request. Decision 5 (validators) and the release dry run unblock most of what is
-   still open in MUT-09, MUT-10 and MUT-13.
+1. Owner: decision 5 (validators) and the release dry run unblock most of what is still open in MUT-09, MUT-10
+   and MUT-13. New work goes on a branch with a pull request; nothing is pushed to `main` directly.
 2. Owner: audition the listening set (decision 11); record the review in
    `docs/verification/listening-review.md`; adjust presets; rerun `cargo xtask listen` and the preset tests.
 3. With the validators available: run the three commands in `docs/verification/hosts-and-validators.md`, record
