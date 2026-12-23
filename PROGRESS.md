@@ -11,8 +11,9 @@ reason given), **NOT RUN** (could be run with something this machine lacks). Not
 was actually run on this machine.
 
 **In one sentence:** the effect exists in full (engine, editor, CLAP and VST3 adapters, tools, CI and release
-files), it is **build-ready on Linux**, and it is **not release-ready**: nobody has listened to it, no MSVC build or
-CI run exists, no format validator was run, and the host journey is partial.
+files), it is **build-ready on Linux and Windows** (CI is green on Ubuntu 22.04 and on Windows 2022 with MSVC),
+and it is **not release-ready**: nobody has listened to it, no format validator was run, the release workflow has
+never run, and the host journey is partial.
 
 ## Boundary
 
@@ -35,7 +36,7 @@ CI run exists, no format validator was run, and the host journey is partial.
 | 5. MUT-05/06/07 events, real time, state, presets, CLI | DONE | `mut05_timeline` (10), `mut06_realtime` (5), `mut07_state` (7); ADR 0005 |
 | 6. MUT-09/10 CLAP and VST3 adapters, package, ABI smoke | DONE for tests, package and smoke; validators NOT RUN | `mut09_*` (39), `mut10_*` (24 + 6 unit), `cargo xtask abi-smoke` |
 | 7. MUT-08 editor; MUT-11 factory set and listening files | DONE for what is measurable | `mut08_*` (29 + 28 unit), screenshots, `cargo xtask listen` |
-| 8. MUT-12 resilience, mutation check, bench, CI and release files; MUT-14 host | PARTIAL: soak, mutation, bench, release-script tests DONE; CI and release never run; host journey partial | `docs/verification/README.md` |
+| 8. MUT-12 resilience, mutation check, bench, CI and release files; MUT-14 host | PARTIAL: soak, mutation, bench, release-script tests DONE; CI green on both systems; release workflow never run; host journey partial | `docs/verification/README.md` |
 | 9. MUT-15 owner listening | NOT RUN | |
 
 ## Gates
@@ -54,7 +55,7 @@ CI run exists, no format validator was run, and the host journey is partial.
 | MUT-10 VST3 | PARTIAL: tests pass; `pluginval` and the Steinberg validator NOT RUN |
 | MUT-11 Presets and listening set | PASS for measurements; listening is MUT-15 |
 | MUT-12 Resilience | PASS (30 minutes each: core, CLAP, VST3) |
-| MUT-13 Build and release | PARTIAL: Linux green; Windows only as MinGW; native MSVC, CI and release dry run NOT RUN |
+| MUT-13 Build and release | PARTIAL: CI green on Ubuntu 22.04 and Windows 2022 (MSVC), on software OpenGL; release dry run NOT RUN |
 | MUT-14 Host | PARTIAL: rawDAWg on Linux, both formats; Windows, an independent host, offline export and measured PDC NOT RUN |
 | MUT-15 Musical review | NOT RUN |
 
@@ -88,8 +89,9 @@ The table with evidence, every command and its exit code, the soak numbers and t
 * `dist/mutation-0.1.0-linux-x86_64/`: `Mutation.clap` (SHA-256 `14cb9874…f6478e`), `Mutation.vst3/Contents/x86_64-linux/Mutation.so`
   (`69788cdc…297942`), `LICENSE`, `THIRD-PARTY-NOTICES.md`, `INSTALL.txt`, `SHA256SUMS`.
 * `dist/mutation-0.1.0-windows-x86_64/`: the same layout with `Mutation.vst3/Contents/x86_64-win/Mutation.vst3`.
-  **A MinGW build, not the MSVC artifact the contract asks for.** It imports only system DLLs and passes the ABI
-  smoke test on Windows 11.
+  **The local one is a MinGW build, not the MSVC artifact the contract asks for.** It imports only system DLLs and
+  passes the ABI smoke test on Windows 11. The MSVC package is built, checksummed and smoke-tested by CI and kept
+  as the run's `mutation-windows-x86_64` artifact; it has not been downloaded or loaded in a host.
 * `artifacts/glass.wav`, `artifacts/listening/` (251 WAVs, 565 MB) with
   [docs/verification/listening-manifest.md](docs/verification/listening-manifest.md).
 * Screenshots: `docs/verification/screenshots/` (5 of the editor, 18 of the rawDAWg journey).
@@ -133,6 +135,27 @@ Found while re-running the evidence: both embedding tests gave the editor a fixe
 failed about once in twenty runs on one core while the machine was busy. They now wait for the first dragged value
 (bounded at 5 s) with the same assertions.
 
+## CI on the pull request (2026-12-23)
+
+`.github/workflows/ci.yml` ran for the first time on pull request 1. [run 51297380715](https://github.com/rawdawg-audio/mutation/actions/runs/51297380715) on `aba0d9c` is green:
+
+| Job | Result |
+|---|---|
+| Ubuntu x86_64 (ubuntu-22.04, Xvfb, software OpenGL) | format, Clippy, 300 tests in 20 targets with a display required, release build, package, checksums, ABI smoke on the unpacked package, 68 release-script tests, benchmark: all pass |
+| Windows x64 (windows-2022, MSVC, Mesa software OpenGL) | the same steps: 298 tests in 20 targets, Win32 embedding included; the MSVC package passes the ABI smoke test, both formats bit-identical to the engine |
+| Licence audit, notices and pins | pass |
+
+Three earlier runs failed in the Windows job, each one step further than the last. None was a defect of the plugin:
+
+| Run on | Failed step | Cause | Fix |
+|---|---|---|---|
+| `a980e33` | tests | `mut08_editor` compared a plotted replication copy with a ratio the compiler had folded from a literal; with the MSVC runtime the run-time `exp2` differs from it in the last bit | the test computes its expected ratio at run time (`d920040`); the assertion is still exact |
+| `d920040` | ABI smoke step | the step passed `D:\a\_temp` to GNU tar, which reads backslashes in a file name as escapes | the workflow names the directory the POSIX way for tar (`3589aac`) |
+| `3589aac` | release-script tests | `scripts/scrub_evidence.py` crashed on a file on another drive and missed mixed path separators | the script handles both Windows spellings; two new tests (`aba0d9c`) |
+
+What CI does **not** show: a hardware GPU, an audio device, a real host on Windows, a validator, or the release
+workflow. The benchmark on shared runners is informational.
+
 ## Known defects, findings and risks
 
 * **No test fails.** No known defect is open in the plugin.
@@ -168,8 +191,8 @@ failed about once in twenty runs on one core while the machine was busy. They no
    widened to 16 bits; two ordering changes in the adapters (ADR 0001, 0005).
 5. **May the validators be downloaded and run** (`clap-validator`, `pluginval`; build the Steinberg validator)?
 6. **May a branch be pushed so that CI runs** (native Ubuntu and Windows MSVC), and later the release dry run?
-   Answered on 2026-12-23: the branch `mutation-0.1` is pushed and has a pull request. The CI results of that
-   pull request are not recorded here yet; the release dry run is still not authorized.
+   Answered on 2026-12-23: the branch `mutation-0.1` is pushed and has a pull request, and CI is green on it
+   (section "CI on the pull request"). The release dry run is still not authorized.
 7. **Windows host journey:** on which account or isolated profile, if at all.
 8. **Release dry run by default:** a manual dispatch of the release workflow is a dry run unless told otherwise
    (stricter than Attractor's default). Keep or align.
@@ -182,8 +205,8 @@ failed about once in twenty runs on one core while the machine was busy. They no
 
 ## Next concrete action
 
-1. Owner: decisions 5 and 6 unblock most of what is open. With a pushed branch, check the CI run on both
-   platforms and fix what MSVC or the runners report (`.github/workflows/ci.yml` has never run).
+1. Owner: review the pull request. Decision 5 (validators) and the release dry run unblock most of what is
+   still open in MUT-09, MUT-10 and MUT-13.
 2. Owner: audition the listening set (decision 11); record the review in
    `docs/verification/listening-review.md`; adjust presets; rerun `cargo xtask listen` and the preset tests.
 3. With the validators available: run the three commands in `docs/verification/hosts-and-validators.md`, record

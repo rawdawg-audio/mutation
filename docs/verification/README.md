@@ -5,7 +5,8 @@ Status words: **PASS** (exercised, with the command and log shown), **PARTIAL** 
 not exercised), **NOT RUN** (could be run with something this machine lacks, was not), **BLOCKED** (cannot be run
 here at all). Nothing is PASS without a command that was actually run.
 
-**Mutation is build-ready on Linux. It is not release-ready**: MUT-13, MUT-14 and MUT-15 are open.
+**Mutation is build-ready on Linux and Windows (CI green on both). It is not release-ready**: MUT-13, MUT-14 and
+MUT-15 are open.
 
 ## Where and when
 
@@ -16,7 +17,9 @@ here at all). Nothing is PASS without a command that was actually run.
   5.15.167.4-microsoft-standard-WSL2) with WSLg; Rust 1.99.0, target `x86_64-unknown-linux-gnu`.
 * No sound card. No `xvfb-run` (the display is WSLg's `DISPLAY=:0`). Software OpenGL (`LIBGL_ALWAYS_SOFTWARE=1`)
   for everything that opens a GL window. No MSVC toolchain and no Rust on the Windows side. No format validator.
-* Windows results are MinGW executables cross-built here and run on the same PC's Windows 11 through WSL interop.
+* Local Windows results are MinGW executables cross-built here and run on the same PC's Windows 11 through WSL
+  interop. The MSVC results are GitHub's: [run 51297380715](https://github.com/rawdawg-audio/mutation/actions/runs/51297380715) of the CI workflow on commit `aba0d9c`
+  (ubuntu-22.04 and windows-2022 runners, software OpenGL on both, no audio device).
 
 ## Gates
 
@@ -29,12 +32,12 @@ here at all). Nothing is PASS without a command that was actually run.
 | MUT-05 Timeline | **PASS** | `mut05_timeline` (10): sample-offset events, hop snapshots, end-boundary offset, flush, whole-set rejection, bit-identical output across partitions |
 | MUT-06 Real time | **PASS** for allocation, locking and memory; timing **informational only** | `mut06_realtime` (5), `mut09_clap_abi`, `mut10_vst3_abi`: 0 allocations and 0 frees in the core and in both real `process` callbacks; [bench.md](bench.md): p99 0.34–0.37 ms, p99.9 < 0.5 ms, 0 of 1875 blocks over the deadline at 48 kHz/256 for core, CLAP and VST3. The dedicated-hardware 10-minute certification of TDD §13 is **NOT RUN** (this is WSL2) |
 | MUT-07 State | **PASS** | `mut07_state` (7) and unit tests: golden identities and schema; strict atomic validation; live load; ordering; reset; portability |
-| MUT-08 Editor | **PASS** on Linux (software GL) and as MinGW executables on Windows | `mut08_editor` (27), `mut08_editor_open` (2), 29 unit tests (28 on Windows), both embedding tests (also on one core), five inspected screenshots. No hardware-GPU or MSVC run. [hosts-and-validators.md](hosts-and-validators.md) |
+| MUT-08 Editor | **PASS** on Linux (software GL) and as MinGW executables on Windows | `mut08_editor` (27), `mut08_editor_open` (2), 29 unit tests (28 on Windows), both embedding tests (also on one core), five inspected screenshots. MSVC: the same tests pass in CI on Mesa's software OpenGL. No hardware-GPU run. [hosts-and-validators.md](hosts-and-validators.md) |
 | MUT-09 CLAP | **PARTIAL**: ABI, parity, allocator, GUI pass; validator **NOT RUN** | `mut09_clap_abi` (17), `mut09_clap_editor_path` (21), `mut09_clap_gui` (1); `clap-validator` is not installed |
 | MUT-10 VST3 | **PARTIAL**: ABI, parity, allocator, GUI pass; validators **NOT RUN** | `mut10_vst3_abi` (23), `mut10_vst3_gui` (1); neither `pluginval` nor the Steinberg validator is installed |
 | MUT-11 Presets and listening set | **PASS** for what is measurable; the listening itself is MUT-15 | 16 creative presets plus Reference, all valid and distinct; `cargo xtask listen`: 251 unnormalized WAVs, 114 cases on 12 stimuli, 0 flagged, 0 faults. [listening-manifest.md](listening-manifest.md) |
 | MUT-12 Resilience | **PASS** | `mut12_resilience` (5); `cargo xtask soak --minutes 30 --adapter all`: core, CLAP and VST3, 30 minutes each, no invariant violation (numbers below) |
-| MUT-13 Build and release | **PARTIAL**: Linux green; Windows only as MinGW; **native MSVC and CI NOT RUN**; release dry run **NOT RUN** | commands below; [hosts-and-validators.md](hosts-and-validators.md) |
+| MUT-13 Build and release | **PARTIAL**: CI green on Ubuntu 22.04 and Windows 2022 (MSVC): tests, release build, package, checksums, ABI smoke on both; release dry run **NOT RUN** | commands below; [hosts-and-validators.md](hosts-and-validators.md) |
 | MUT-14 Host | **PARTIAL**: rawDAWg on Linux, both formats, pass for scan, insert, play, save, reopen, editor, bypass; offline export and measured latency compensation not possible on this host build; Windows and an independent host **NOT RUN** | [rawdawg.md](rawdawg.md), [rawdawg-host-findings.md](rawdawg-host-findings.md) |
 | MUT-15 Musical review | **NOT RUN** | nobody has listened; the checklist at the end of the listening manifest is empty |
 
@@ -72,6 +75,7 @@ code in 47, 42 and 41 ways; three equivalent mutants survived and are explained 
 | `python3 scripts/test_release_scripts.py --package` | 0 | 68 tests | `logs/test-release-scripts.txt` |
 | `python3 scripts/mutation_check.py` (in an isolated copy of the tree) | 0 | 68 of 68 killed | `logs/mutation-check.txt`, [mutation.md](mutation.md) |
 | `python3 scripts/rawdawg_journey.py …` | 0 | 47 checks, 0 failed, 2 host findings | `logs/rawdawg-journey.txt`, [rawdawg.md](rawdawg.md) |
+| CI workflow on pull request 1, commit `aba0d9c` | success | Ubuntu: 300 tests in 20 targets; Windows MSVC: 298 tests in 20 targets; package, checksums and ABI smoke pass on both; licence audit passes | [run 51297380715](https://github.com/rawdawg-audio/mutation/actions/runs/51297380715) |
 | `python3 scripts/scrub_evidence.py --check` | 0 | 24 files under `docs/verification/`, none names a local directory | |
 
 ## Soak, 30 minutes per case (seed 2026)
@@ -114,8 +118,8 @@ change with every build of a changed tree.
 ## What is open, in one place
 
 1. **MUT-15**: the owner has not listened. Everything said about sound is a measurement or an intention.
-2. **MUT-13**: native Windows MSVC build and tests, CI on both platforms, the release dry run. All need a push to
-   GitHub, which is not authorized, or an MSVC toolchain.
+2. **MUT-13**: the release workflow, including its dry run, has never run (not authorized). The MSVC package
+   exists only as a CI artifact and was loaded only by CI's ABI smoke test.
 3. **MUT-09 / MUT-10**: `clap-validator`, `pluginval`, the Steinberg validator. Not installed; running a downloaded
    binary needs the owner's approval.
 4. **MUT-14**: rawDAWg on Windows; an independent host; offline export and measured latency compensation (not

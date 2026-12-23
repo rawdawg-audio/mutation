@@ -149,5 +149,5 @@ The 30-minute runs are `cargo xtask soak`; their results are in [README.md](READ
 
 The core test executables were also cross-built for `x86_64-pc-windows-gnu` and run on Windows 11 through WSL
 interop (last on 2026-12-23, with the whole workspace: 298 tests): 79 unit tests and all 70 core acceptance tests passed. This is a MinGW build run on the
-developer's Windows; it is **not** the MSVC build the contract asks for, which needs CI or an MSVC toolchain
-(gate MUT-13, open).
+developer's Windows; it is **not** the MSVC build the contract asks for. The MSVC build of the same suite passes
+in CI (298 tests, [verification README](README.md)).

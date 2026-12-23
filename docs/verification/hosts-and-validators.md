@@ -7,9 +7,11 @@ core gates are in [acceptance.md](acceptance.md); the commands and exit codes of
 Two statements hold for everything below:
 
 * **Nothing on this page is a listening result**, and nothing was loaded in a host other than rawDAWg.
-* **No MSVC build exists.** Windows results are MinGW (`x86_64-pc-windows-gnu`) executables cross-built on Linux and
-  run on the developer's Windows 11 through WSL interop. They are not the MSVC build the contract and the release
-  workflow ask for. CI has never run.
+* **Two kinds of Windows result.** The local ones are MinGW (`x86_64-pc-windows-gnu`) executables cross-built on
+  Linux and run on the developer's Windows 11 through WSL interop; they are not the MSVC build the contract and the
+  release workflow ask for. The MSVC ones come from CI on GitHub's `windows-2022` runner
+  ([run 51297380715](https://github.com/rawdawg-audio/mutation/actions/runs/51297380715), commit `aba0d9c`), on Mesa's software
+  OpenGL and without an audio device. Each statement below says which it is.
 
 ## MUT-09 — CLAP (`crates/clap`)
 
@@ -95,15 +97,15 @@ No screenshot was taken on Windows or with a hardware GPU driver.
 
 | Item | Linux x86_64 (this machine) | Windows x64 |
 |---|---|---|
-| `cargo fmt`, `cargo clippy -D warnings` | pass | clippy for `x86_64-pc-windows-gnu` passes; MSVC **NOT RUN** |
-| All tests | 300 passed, display required | 298 passed as MinGW executables on Windows 11, Win32 embedding included; MSVC **NOT RUN** |
-| Release build | pass | MinGW cross-build passes; MSVC **NOT RUN** |
-| Package, exact payload, checksums | `dist/mutation-0.1.0-linux-x86_64`, `sha256sum -c` passes | `dist/mutation-0.1.0-windows-x86_64` built with MinGW (imports only system DLLs); **not the MSVC artifact** |
-| ABI smoke on the package | pass: both formats bit-identical to the engine, mono and stereo | pass for the MinGW package, run as a Windows executable; MSVC **NOT RUN** |
+| `cargo fmt`, `cargo clippy -D warnings` | pass (locally and in CI) | MSVC: pass in CI; clippy for `x86_64-pc-windows-gnu` passes locally |
+| All tests | 300 passed, display required (locally and in CI) | MSVC: 298 passed in CI, Win32 embedding included, display required; 298 passed locally as MinGW executables on Windows 11 |
+| Release build | pass (locally and in CI) | MSVC: pass in CI; MinGW cross-build passes locally |
+| Package, exact payload, checksums | `dist/mutation-0.1.0-linux-x86_64`, `sha256sum -c` passes | MSVC: packaged and `sha256sum -c` passes in CI (artifact `mutation-windows-x86_64`, not downloaded); locally `dist/mutation-0.1.0-windows-x86_64` built with MinGW (imports only system DLLs), **not the MSVC artifact** |
+| ABI smoke on the package | pass: both formats bit-identical to the engine, mono and stereo | MSVC: pass in CI on the unpacked package, both formats bit-identical to the engine; pass locally for the MinGW package |
 | Install to per-user folders | tested into scratch folders: installs, refuses to overwrite without `--force` (exit 1) | **NOT RUN** |
 | Licences, sources, pins, notices | `cargo deny check licenses sources` passes; every requirement pinned, 263 packages from crates.io, actions pinned by commit; `THIRD-PARTY-NOTICES.md` equals a fresh `cargo about` run | same lock file |
-| Release-script negative tests | 68 tests pass: wrong version, wrong CI commit, failed or missing checks, changed external dependency graph, missing, extra or invalid payload, corrupted checksum, locale and encoding | **NOT RUN** |
-| CI workflow | written, pinned, statically checked; **never run** (needs a push, which is not authorized) | same |
+| Release-script negative tests | 68 tests pass (locally and in CI): wrong version, wrong CI commit, failed or missing checks, changed external dependency graph, missing, extra or invalid payload, corrupted checksum, locale and encoding | MSVC: the same 68 pass in CI, on the real package |
+| CI workflow | green on pull request 1 ([run 51297380715](https://github.com/rawdawg-audio/mutation/actions/runs/51297380715)); the three runs before it failed in the Windows job for the reasons listed in `PROGRESS.md` | green in the same run |
 | Release workflow | written; a manual dispatch is a dry run by default; **never run, not even as a dry run** | same |
 
 Packages are unsigned and say so in `INSTALL.txt`.
