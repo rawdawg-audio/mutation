@@ -1,0 +1,47 @@
+soak: Mutation 0.1.0, revision a5fad15b07fbcc728e44a0becaccb3f35d64f07b (uncommitted changes), 12th Gen Intel(R) Core(TM) i7-12650H on linux 5.15.167.4-microsoft-standard-WSL2, Rust 1.99.0 (b940084d7 2026-09-28), target x86_64-unknown-linux-gnu
+soak: cases: core, CLAP, VST3; 30 minutes each; rounds of 20 s of audio plus the documented tail of silence, block sizes [1, 7, 64, 127, 256, 511, 512, 1024, 4096], sample rates [32000.0, 44100.0, 48000.0, 88200.0, 96000.0, 176400.0, 192000.0]
+soak: the CLAP library logs every state it refuses to the standard error stream (`[CLAP_PLUGIN_ERROR] not a valid document`): those lines are the corrupt documents of this run being refused, as they must be
+core: 30 minutes, seed 2026
+core: 64 instances created, run and destroyed after 8 warm-up instances; resident set change 0 KiB
+  core: 144 rounds, 484633 blocks, 2.05 hours of audio at the rounds' rates, resident set 14388 KiB
+  core: 335 rounds, 1133580 blocks, 4.82 hours of audio at the rounds' rates, resident set 14388 KiB
+  core: 561 rounds, 1899857 blocks, 8.08 hours of audio at the rounds' rates, resident set 14388 KiB
+  core: 699 rounds, 2370303 blocks, 10.06 hours of audio at the rounds' rates, resident set 14388 KiB
+  core: 893 rounds, 3024099 blocks, 12.85 hours of audio at the rounds' rates, resident set 14388 KiB
+  core: 1074 rounds, 3639736 blocks, 15.45 hours of audio at the rounds' rates, resident set 14388 KiB
+core: finished 1074 rounds (2148 instances), 3639736 blocks, 2670618139 frames; 42 of the 42 combinations of 7 sample rates, mono/stereo and 3 modes (21 mono, 21 stereo)
+core: 13175207 timed events, 14021 state loads, 13951 corrupt states refused without effect, 2394206 invalid input samples injected and counted exactly by the engine, 0 DSP faults, 0 rejected event sets; the ceiling changed 225700421 wet samples
+core: every output sample finite; largest output where the output is the wet signal (Mix 1) 0.990000 (bound 0.99); largest in the free-mix rounds 8.0000 (bound 8)
+core: silence in, silence out and quiet on every fresh instance; after every round the output was exactly zero from the documented tail of 268288 frames on, and quiet was reported within 268288 frames of silence at most
+core: deterministic replay: the first 262144 frames of all 1074 rounds hashed identically on a second instance
+core: resident set growth after 3 warm-up rounds: 0 KiB (bound 16384 KiB)
+CLAP: 30 minutes, seed 2026
+CLAP: 64 instances created, run and destroyed after 8 warm-up instances; resident set change 0 KiB
+  CLAP: 338 rounds, 1143067 blocks, 4.86 hours of audio at the rounds' rates, resident set 14388 KiB
+  CLAP: 679 rounds, 2305496 blocks, 9.78 hours of audio at the rounds' rates, resident set 14388 KiB
+  CLAP: 1028 rounds, 3485740 blocks, 14.80 hours of audio at the rounds' rates, resident set 14388 KiB
+  CLAP: 1382 rounds, 4687856 blocks, 19.89 hours of audio at the rounds' rates, resident set 14388 KiB
+  CLAP: 1722 rounds, 5845225 blocks, 24.81 hours of audio at the rounds' rates, resident set 14388 KiB
+  CLAP: 2035 rounds, 6902112 blocks, 29.30 hours of audio at the rounds' rates, resident set 14388 KiB
+CLAP: finished 2035 rounds (4070 instances), 6902112 blocks, 5062914915 frames; 42 of the 42 combinations of 7 sample rates, mono/stereo and 3 modes (21 mono, 21 stereo)
+CLAP: 24978766 timed events, 26740 state loads, 26605 corrupt states refused without effect, 4609055 invalid input samples injected (the plugin's counters cannot be read through the ABI; its output was checked)
+CLAP: every output sample finite; largest output where the output is the wet signal (Mix 1) 0.990000 (bound 0.99); largest in the free-mix rounds 8.0000 (bound 8)
+CLAP: silence in, silence out and quiet on every fresh instance; after every round the output was exactly zero from the documented tail of 268288 frames on, and sleep (CLAP_PROCESS_SLEEP) was reported within 272384 frames of silence at most (a plugin may also wait for its controls to settle; the events stop a quarter of the way into the tail)
+CLAP: deterministic replay: the first 262144 frames of all 2035 rounds hashed identically on a second instance
+CLAP: resident set growth after 3 warm-up rounds: 0 KiB (bound 16384 KiB)
+VST3: 30 minutes, seed 2026
+VST3: 64 instances created, run and destroyed after 8 warm-up instances; resident set change 0 KiB
+  VST3: 188 rounds, 635525 blocks, 2.70 hours of audio at the rounds' rates, resident set 14388 KiB
+  VST3: 378 rounds, 1281493 blocks, 5.45 hours of audio at the rounds' rates, resident set 14388 KiB
+  VST3: 644 rounds, 2186795 blocks, 9.28 hours of audio at the rounds' rates, resident set 14388 KiB
+  VST3: 979 rounds, 3318750 blocks, 14.09 hours of audio at the rounds' rates, resident set 14388 KiB
+  VST3: 1232 rounds, 4181648 blocks, 17.75 hours of audio at the rounds' rates, resident set 14388 KiB
+  VST3: 1554 rounds, 5274495 blocks, 22.39 hours of audio at the rounds' rates, resident set 14388 KiB
+VST3: finished 1554 rounds (3108 instances), 5274495 blocks, 3868907821 frames; 42 of the 42 combinations of 7 sample rates, mono/stereo and 3 modes (21 mono, 21 stereo)
+VST3: 19097577 timed events, 20438 state loads, 20287 corrupt states refused without effect, 3492332 invalid input samples injected (the plugin's counters cannot be read through the ABI; its output was checked)
+VST3: every output sample finite; largest output where the output is the wet signal (Mix 1) 0.990000 (bound 0.99); largest in the free-mix rounds 8.0000 (bound 8)
+VST3: silence in, silence out and quiet on every fresh instance; after every round the output was exactly zero from the documented tail of 268288 frames on, and silence on every output channel (the VST3 silence flags) was reported within 272384 frames of silence at most (a plugin may also wait for its controls to settle; the events stop a quarter of the way into the tail)
+VST3: deterministic replay: the first 262144 frames of all 1554 rounds hashed identically on a second instance
+VST3: resident set growth after 3 warm-up rounds: 0 KiB (bound 16384 KiB)
+soak passed: no invariant violation in any case
+soak exit 0

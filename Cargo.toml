@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/editor", "crates/clap", "crates/vst3", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.99"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/rawdawg-audio/mutation"
+authors = ["Leonardo Araujo"]
+publish = false
+
+[workspace.dependencies]
+mut-core = { path = "crates/core", package = "mutation-core" }
+mut-editor = { path = "crates/editor", package = "mutation-editor" }
+realfft = "=3.5.1"
+serde = "=1.0.230"
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
+hound = "=3.5.1"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "allow"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+# Style lints that fight index-heavy DSP and measurement code.
+needless_range_loop = "allow"
+manual_is_multiple_of = "allow"
+manual_range_contains = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+# `!(x > 0.0)` is how the numerical guards say "also when x is not a number".
+neg_cmp_op_on_partial_ord = "allow"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = false
+strip = "debuginfo"
+
+[profile.dev]
+opt-level = 1
+
+[profile.test]
+opt-level = 2

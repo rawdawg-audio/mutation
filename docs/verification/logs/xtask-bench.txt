@@ -1,0 +1,24 @@
+    Finished `release` profile [optimized] target(s) in 0.11s
+     Running `target/release/xtask bench --seconds 10 --out docs/verification/bench.md`
+core  primary                         48 kHz block  256: p50     83.4 p99    445.0 p99.9    557.7 max    717.8 µs, 0 over
+core  small block                     48 kHz block   64: p50      1.5 p99    327.1 p99.9    411.2 max    652.9 µs, 0 over
+core  96 kHz                          96 kHz block  128: p50      3.1 p99    340.1 p99.9    485.0 max    607.8 µs, 0 over
+core  192 kHz                        192 kHz block  256: p50     80.0 p99    374.1 p99.9    529.4 max    652.9 µs, 0 over
+core  16-frame partition              48 kHz block   16: p50      0.4 p99    294.8 p99.9    351.2 max    547.7 µs, 19 over
+core  1-frame partition               48 kHz block    1: p50      0.1 p99      0.1 p99.9    288.1 max    599.5 µs, 471 over
+core  dense events (4096 per block)   48 kHz block  256: p50     98.9 p99    448.5 p99.9    564.4 max    582.7 µs, 0 over
+CLAP  primary                         48 kHz block  256: p50     33.1 p99    354.5 p99.9    528.2 max    591.1 µs, 0 over
+CLAP  small block                     48 kHz block   64: p50      1.7 p99    321.4 p99.9    431.2 max    639.6 µs, 0 over
+CLAP  96 kHz                          96 kHz block  128: p50      3.3 p99    325.7 p99.9    443.4 max    629.6 µs, 0 over
+CLAP  192 kHz                        192 kHz block  256: p50    159.2 p99    347.0 p99.9    474.7 max    544.8 µs, 0 over
+CLAP  16-frame partition              48 kHz block   16: p50      0.5 p99    283.0 p99.9    348.6 max    585.9 µs, 21 over
+CLAP  1-frame partition               48 kHz block    1: p50      0.1 p99      0.2 p99.9    251.1 max    422.9 µs, 478 over
+CLAP  dense events (4096 per block)   48 kHz block  256: p50    103.9 p99    412.0 p99.9    477.5 max    481.1 µs, 0 over
+VST3  primary                         48 kHz block  256: p50     28.6 p99    350.6 p99.9    496.4 max    624.3 µs, 0 over
+VST3  small block                     48 kHz block   64: p50      1.7 p99    320.0 p99.9    440.2 max    589.9 µs, 0 over
+VST3  96 kHz                          96 kHz block  128: p50      3.4 p99    331.0 p99.9    476.8 max    791.7 µs, 0 over
+VST3  192 kHz                        192 kHz block  256: p50     67.1 p99    374.5 p99.9    531.4 max    730.0 µs, 0 over
+VST3  16-frame partition              48 kHz block   16: p50      0.5 p99    297.5 p99.9    378.9 max    688.7 µs, 34 over
+VST3  1-frame partition               48 kHz block    1: p50      0.1 p99      0.2 p99.9    249.6 max    700.0 µs, 473 over
+VST3  dense events (4096 per block)   48 kHz block  256: p50    437.9 p99    651.5 p99.9    967.2 max   1009.8 µs, 0 over
+wrote docs/verification/bench.md

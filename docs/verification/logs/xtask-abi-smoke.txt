@@ -1,0 +1,52 @@
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running `target/release/xtask abi-smoke --package dist/mutation-0.1.0-linux-x86_64 --expect-version 0.1.0`
+PACKAGE dist/mutation-0.1.0-linux-x86_64
+  ok  exactly the payload, every checksum matches, named for version 0.1.0
+CLAP  dist/mutation-0.1.0-linux-x86_64/Mutation.clap
+  ok  clap_entry exported and initialised
+  ok  one plugin, id com.leo-aa88.mutation, name Mutation, vendor leo-aa88, version 0.1.0, features ["audio-effect", "stereo", "mono"]
+  ok  stereo: one audio input and one audio output of 2 channel(s), 19 schema parameters (plain values, bypass flagged), latency 2048 frames, tail 268288 frames
+  ok  stereo, default patch (neutral): 9600 frames x 2 channel(s), peak 0.5000, bit-identical to the engine
+  ok  stereo: the impulse fed at frame 100 comes out at frame 2148: the audio is 2048 frames late, as reported
+  ok  stereo, a new instance: the saved state is the canonical core document with the expected patch
+  ok  stereo, impulses and noise with 145 timed parameter events: 48000 frames x 2 channel(s), peak 0.4936, bit-identical to the engine
+      every event value reached the engine exactly as sent
+  ok  stereo, after the performance: the saved state is the canonical core document with the expected patch
+[CLAP_PLUGIN_ERROR] not a valid document: EOF while parsing an object at line 1 column 60
+  ok  stereo, after a refused state: the saved state is the canonical core document with the expected patch
+  ok  stereo: a state loaded while running is saved back byte for byte
+  ok  stereo, continuing after the state load: 12000 frames x 2 channel(s), peak 0.1322, bit-identical to the engine
+  ok  mono: one audio input and one audio output of 1 channel(s), 19 schema parameters (plain values, bypass flagged), latency 2048 frames, tail 268288 frames
+  ok  mono, default patch (neutral): 9600 frames x 1 channel(s), peak 0.5000, bit-identical to the engine
+  ok  mono: the impulse fed at frame 100 comes out at frame 2148: the audio is 2048 frames late, as reported
+  ok  mono, a new instance: the saved state is the canonical core document with the expected patch
+  ok  mono, impulses and noise with 145 timed parameter events: 48000 frames x 1 channel(s), peak 0.4935, bit-identical to the engine
+      every event value reached the engine exactly as sent
+  ok  mono, after the performance: the saved state is the canonical core document with the expected patch
+[CLAP_PLUGIN_ERROR] not a valid document: EOF while parsing an object at line 1 column 60
+  ok  mono, after a refused state: the saved state is the canonical core document with the expected patch
+  ok  mono: a state loaded while running is saved back byte for byte
+  ok  mono, continuing after the state load: 12000 frames x 1 channel(s), peak 0.0964, bit-identical to the engine
+VST3  dist/mutation-0.1.0-linux-x86_64/Mutation.vst3/Contents/x86_64-linux/Mutation.so
+  ok  ModuleEntry / ModuleExit exported, the module initialised, GetPluginFactory returned a factory
+  ok  2 classes with the recorded class IDs, name Mutation, vendor leo-aa88, version 0.1.0, sub-categories Fx|Modulation|Filter
+  ok  one audio input and one audio output, no event buses, stereo and mono accepted and mixed layouts refused, 32-bit only, 19 schema parameters (bypass flagged), latency 2048 samples, tail 268288 samples, the controller follows the processor's state
+  ok  stereo, default patch (neutral): 9600 frames x 2 channel(s), peak 0.5000, bit-identical to the engine
+  ok  stereo: the impulse fed at frame 100 comes out at frame 2148: the audio is 2048 frames late, as reported
+  ok  stereo, a new instance: the saved state is the canonical core document with the expected patch
+  ok  stereo, impulses and noise with 145 timed parameter events: 48000 frames x 2 channel(s), peak 0.4936, bit-identical to the engine
+      every event value reached the engine exactly as sent
+  ok  stereo, after the performance: the saved state is the canonical core document with the expected patch
+  ok  stereo, after a refused state: the saved state is the canonical core document with the expected patch
+  ok  stereo: a state loaded while running is saved back byte for byte
+  ok  stereo, continuing after the state load: 12000 frames x 2 channel(s), peak 0.1322, bit-identical to the engine
+  ok  mono, default patch (neutral): 9600 frames x 1 channel(s), peak 0.5000, bit-identical to the engine
+  ok  mono: the impulse fed at frame 100 comes out at frame 2148: the audio is 2048 frames late, as reported
+  ok  mono, a new instance: the saved state is the canonical core document with the expected patch
+  ok  mono, impulses and noise with 145 timed parameter events: 48000 frames x 1 channel(s), peak 0.4935, bit-identical to the engine
+      every event value reached the engine exactly as sent
+  ok  mono, after the performance: the saved state is the canonical core document with the expected patch
+  ok  mono, after a refused state: the saved state is the canonical core document with the expected patch
+  ok  mono: a state loaded while running is saved back byte for byte
+  ok  mono, continuing after the state load: 12000 frames x 1 channel(s), peak 0.0964, bit-identical to the engine
+ABI smoke test passed

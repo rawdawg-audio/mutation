@@ -1,0 +1,95 @@
+$ <rawDAWg>/target/release/rawdawg --version
+$ git -C <rawDAWg> rev-parse HEAD
+$ git -C <rawDAWg> status --porcelain
+host: rawdawg 0.1.0, built from f7c2b1af0fd4ac53cc9a67c50ba73fc96ab1e639 (clean checkout)
+
+== 1. copy the bundles into the scratch plugin folders and scan
+$ <rawDAWg>/target/release/rawdawg --scan-plugins --catalog <scratch>/catalog.json
+  scanned clap com.leo-aa88.mutation 'Mutation' 0.1.0 vendor leo-aa88 instrument=False effect=True gui=True
+  scanned vst3 CEEB768E753BEF1455CB6EBBE98DEA0F 'Mutation' 0.1.0 vendor leo-aa88 instrument=False effect=True gui=True
+  ok   the scan ran and nothing is quarantined (quarantined 0)
+  ok   clap Mutation is listed as an effect with an editor, not as an instrument
+  ok   clap name, vendor and version are the declared ones
+  ok   vst3 Mutation is listed as an effect with an editor, not as an instrument
+  ok   vst3 name, vendor and version are the declared ones
+  source: the host own synth (native.synth); after Mutation: nothing
+
+== 2. offline render: is the insert in it, and is its latency compensated? (host findings)
+$ <rawDAWg>/target/release/rawdawg --headless-render <scratch>/projects/base.rawdawg --output <scratch>/base.wav --mode pattern --tail 2
+  rendered 288000 frames at 48000 Hz to <scratch>/base.wav (peak 0.431, clipped 0, nonfinite blocks 0, dropped events 0, 79.1x realtime)
+  ok   headless render of base exits 0 and writes a file
+  ok   the source is in the offline render without any insert (peak 0.4313)
+$ <rawDAWg>/target/release/rawdawg --headless-render <scratch>/projects/offline-clap-neutral.rawdawg --output <scratch>/offline-clap-neutral.wav --mode pattern --tail 2
+  rendered 288000 frames at 48000 Hz to <scratch>/offline-clap-neutral.wav (peak 0.431, clipped 0, nonfinite blocks 0, dropped events 0, 88.4x realtime)
+  ok   headless render of offline-clap-neutral exits 0 and writes a file
+$ <rawDAWg>/target/release/rawdawg --headless-render <scratch>/projects/offline-clap-mutating.rawdawg --output <scratch>/offline-clap-mutating.wav --mode pattern --tail 2
+  rendered 288000 frames at 48000 Hz to <scratch>/offline-clap-mutating.wav (peak 0.431, clipped 0, nonfinite blocks 0, dropped events 0, 100.5x realtime)
+  ok   headless render of offline-clap-mutating exits 0 and writes a file
+  measured (clap): neutral Mutation against no insert: residual 0.00e+00 at 0 frames, 6.10e-01 at 2048 frames
+  FINDING (clap): the offline render is bit-identical with no insert, with neutral Mutation and with a mutating Mutation (peak 0.4313 each): this host build does not run the third-party insert in its offline render
+  NOT RUN (clap): offline latency compensation and the insert's offline sound cannot be measured on this host build
+$ <rawDAWg>/target/release/rawdawg --headless-render <scratch>/projects/offline-vst3-neutral.rawdawg --output <scratch>/offline-vst3-neutral.wav --mode pattern --tail 2
+  rendered 288000 frames at 48000 Hz to <scratch>/offline-vst3-neutral.wav (peak 0.431, clipped 0, nonfinite blocks 0, dropped events 0, 119.1x realtime)
+  ok   headless render of offline-vst3-neutral exits 0 and writes a file
+$ <rawDAWg>/target/release/rawdawg --headless-render <scratch>/projects/offline-vst3-mutating.rawdawg --output <scratch>/offline-vst3-mutating.wav --mode pattern --tail 2
+  rendered 288000 frames at 48000 Hz to <scratch>/offline-vst3-mutating.wav (peak 0.431, clipped 0, nonfinite blocks 0, dropped events 0, 99.3x realtime)
+  ok   headless render of offline-vst3-mutating exits 0 and writes a file
+  measured (vst3): neutral Mutation against no insert: residual 0.00e+00 at 0 frames, 6.10e-01 at 2048 frames
+  FINDING (vst3): the offline render is bit-identical with no insert, with neutral Mutation and with a mutating Mutation (peak 0.4313 each): this host build does not run the third-party insert in its offline render
+  NOT RUN (vst3): offline latency compensation and the insert's offline sound cannot be measured on this host build
+
+== 3. clap: open with Mutation inserted (saved state: Mirror World), play, stop, save
+  ok   rawDAWg driven through live-clap.rawdawg (mixer)
+  ok   the strip that carries Mutation: dark before playback (0 lit pixels)
+  ok   the strip that carries Mutation: shows level while the pattern plays through Mutation (2120 lit pixels)
+  ok   the strip that carries Mutation: dark again 8 s after Stop (the tail ended) (0 lit pixels)
+  ok   the master strip: dark before playback (0 lit pixels)
+  ok   the master strip: shows level while the pattern plays through Mutation (2120 lit pixels)
+  ok   the master strip: dark again 8 s after Stop (the tail ended) (0 lit pixels)
+  ok   the project file was rewritten by the host's Save (revision field 0)
+  ok   the saved project holds Mutation's state as it was given (every parameter) ({'clap_state_b64': 2})
+
+== 4. clap: reopen the saved project, play, stop, save again
+  ok   rawDAWg driven through live-clap.rawdawg (mixer)
+  ok   the reopened project plays through Mutation again, and ends again (2104 lit pixels playing, 0 after Stop)
+  ok   after reopening and saving again the state is still the one given (revision field 0)
+  ok   the reopened project was written again by the host (the file is newer than after the first save) (revision field 0)
+
+== 5. clap: Mutation's editor, opened from the host
+  ok   rawDAWg driven through editor-clap.rawdawg (mixer)
+  ok   the editor's window opened in the host and was grabbed (700 rows of pixels)
+  ok   the editor's picture changes while audio runs (its spectrograms and meters are fed by the host's audio)
+
+== 6. clap: the host's own bypass of the insert
+  ok   rawDAWg driven through bypassed-clap.rawdawg (mixer)
+  ok   with the insert bypassed by the host the strip still carries the source (2104 lit pixels)
+
+== 3. vst3: open with Mutation inserted (saved state: Mirror World), play, stop, save
+  ok   rawDAWg driven through live-vst3.rawdawg (mixer)
+  ok   the strip that carries Mutation: dark before playback (0 lit pixels)
+  ok   the strip that carries Mutation: shows level while the pattern plays through Mutation (2120 lit pixels)
+  ok   the strip that carries Mutation: dark again 8 s after Stop (the tail ended) (0 lit pixels)
+  ok   the master strip: dark before playback (0 lit pixels)
+  ok   the master strip: shows level while the pattern plays through Mutation (2120 lit pixels)
+  ok   the master strip: dark again 8 s after Stop (the tail ended) (0 lit pixels)
+  ok   the project file was rewritten by the host's Save (revision field 0)
+  ok   the saved project holds Mutation's state as it was given (every parameter) ({'vst3_component_b64': 2, 'vst3_controller_b64': 2})
+
+== 4. vst3: reopen the saved project, play, stop, save again
+  ok   rawDAWg driven through live-vst3.rawdawg (mixer)
+  ok   the reopened project plays through Mutation again, and ends again (2104 lit pixels playing, 0 after Stop)
+  ok   after reopening and saving again the state is still the one given (revision field 0)
+  ok   the reopened project was written again by the host (the file is newer than after the first save) (revision field 0)
+
+== 5. vst3: Mutation's editor, opened from the host
+  ok   rawDAWg driven through editor-vst3.rawdawg (mixer)
+  ok   the editor's window opened in the host and was grabbed (700 rows of pixels)
+  ok   the editor's picture changes while audio runs (its spectrograms and meters are fed by the host's audio)
+
+== 6. vst3: the host's own bypass of the insert
+  ok   rawDAWg driven through bypassed-vst3.rawdawg (mixer)
+  ok   with the insert bypassed by the host the strip still carries the source (2104 lit pixels)
+
+tally (ok / failed): setup 5/0, offline 6/0, clap 18/0, vst3 18/0
+
+PASSED: 0 failed checks (meter readings and file measurements; nothing here is a listening result)

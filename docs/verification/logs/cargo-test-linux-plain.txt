@@ -1,0 +1,544 @@
+   Compiling mutation-clap v0.1.0 (<repo>/crates/clap)
+   Compiling mutation-vst3 v0.1.0 (<repo>/crates/vst3)
+    Finished `test` profile [optimized + debuginfo] target(s) in 6.72s
+     Running unittests src/lib.rs (target/debug/deps/mutation_clap-1a1b0f6d7491963a)
+
+running 1 test
+test tests::an_x11_handle_wider_than_a_window_id_is_refused_not_truncated ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mut09_clap_abi.rs (target/debug/deps/mut09_clap_abi-043dffdb2cdca720)
+
+running 17 tests
+test entry_factory_and_descriptor_have_the_stable_effect_identity ... ok
+[CLAP_PLUGIN_ERROR] unknown audio port configuration
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] an error occurred when formatting an argument
+[CLAP_PLUGIN_ERROR] sample rate must be between 32000 and 192000 Hz
+[CLAP_PLUGIN_ERROR] not a valid document: EOF while parsing a value at line 1 column 0
+[CLAP_PLUGIN_ERROR] not a valid document: expected ident at line 1 column 2
+[CLAP_PLUGIN_ERROR] not a valid document: EOF while parsing a value at line 12 column 22
+[CLAP_PLUGIN_ERROR] document is 65537 bytes; the limit is 65536
+[CLAP_PLUGIN_ERROR] unsupported document version (this build reads version 1)
+[CLAP_PLUGIN_ERROR] unsupported document version (this build reads version 1)
+[CLAP_PLUGIN_ERROR] not a Mutation document of the expected kind
+[CLAP_PLUGIN_ERROR] not a Mutation document of the expected kind
+[CLAP_PLUGIN_ERROR] unknown key `mixx`
+[CLAP_PLUGIN_ERROR] unknown key `extra`
+[CLAP_PLUGIN_ERROR] not a valid document: duplicate key `mix` at line 22 column 9
+[CLAP_PLUGIN_ERROR] key `wet_gain_db` has the wrong type or value
+[CLAP_PLUGIN_ERROR] key `feedback` has the wrong type or value
+[CLAP_PLUGIN_ERROR] not a valid document: number out of range at line 14 column 20
+[CLAP_PLUGIN_ERROR] key `warp_mode` has the wrong type or value
+[CLAP_PLUGIN_ERROR] key `seed` has the wrong type or value
+[CLAP_PLUGIN_ERROR] key `seed` has the wrong type or value
+[CLAP_PLUGIN_ERROR] required key `seed` is missing
+[CLAP_PLUGIN_ERROR] key `bypass` has the wrong type or value
+[CLAP_PLUGIN_ERROR] not a valid document: trailing characters at line 26 column 1
+[CLAP_PLUGIN_ERROR] not a valid document: EOF while parsing a value at line 1 column 0
+[CLAP_PLUGIN_ERROR] not a valid document: expected ident at line 1 column 2
+[CLAP_PLUGIN_ERROR] not a valid document: EOF while parsing a value at line 12 column 22
+[CLAP_PLUGIN_ERROR] Host attempted to call 'clap_plugin_audio_ports_config.select' while plugin was still active
+test ports_configurations_latency_tail_and_parameters_match_the_schema ... ok
+[CLAP_PLUGIN_ERROR] document is 65537 bytes; the limit is 65536
+[CLAP_PLUGIN_ERROR] unsupported document version (this build reads version 1)
+[CLAP_PLUGIN_ERROR] unsupported document version (this build reads version 1)
+[CLAP_PLUGIN_ERROR] not a Mutation document of the expected kind
+[CLAP_PLUGIN_ERROR] not a Mutation document of the expected kind
+[CLAP_PLUGIN_ERROR] unknown key `mixx`
+[CLAP_PLUGIN_ERROR] unknown key `extra`
+[CLAP_PLUGIN_ERROR] not a valid document: duplicate key `mix` at line 22 column 9
+[CLAP_PLUGIN_ERROR] key `wet_gain_db` has the wrong type or value
+[CLAP_PLUGIN_ERROR] key `feedback` has the wrong type or value
+[CLAP_PLUGIN_ERROR] not a valid document: number out of range at line 14 column 20
+[CLAP_PLUGIN_ERROR] key `warp_mode` has the wrong type or value
+[CLAP_PLUGIN_ERROR] key `seed` has the wrong type or value
+[CLAP_PLUGIN_ERROR] key `seed` has the wrong type or value
+[CLAP_PLUGIN_ERROR] required key `seed` is missing
+[CLAP_PLUGIN_ERROR] key `bypass` has the wrong type or value
+[CLAP_PLUGIN_ERROR] not a valid document: trailing characters at line 26 column 1
+test the_reference_does_not_depend_on_the_block_shape ... ok
+[CLAP_PLUGIN_ERROR] sample rate must be between 32000 and 192000 Hz
+[CLAP_PLUGIN_ERROR] sample rate must be between 32000 and 192000 Hz
+[CLAP_PLUGIN_ERROR] sample rate must be between 32000 and 192000 Hz
+[CLAP_PLUGIN_ERROR] sample rate must be between 32000 and 192000 Hz
+test state_is_the_core_document_round_trips_and_rejects_bad_input_untouched ... ok
+test reset_clears_the_history_and_keeps_the_patch ... ok
+[CLAP_PLUGIN_ERROR] the buffers do not have the channel count of the selected port configuration
+[CLAP_PLUGIN_ERROR] the buffers do not have the channel count of the selected port configuration
+[CLAP_PLUGIN_ERROR] only 32-bit float audio is supported
+[CLAP_PLUGIN_ERROR] only 32-bit float audio is supported
+[CLAP_PLUGIN_ERROR] two output channels share memory
+[CLAP_PLUGIN_ERROR] two output channels share memory
+[CLAP_PLUGIN_ERROR] an audio channel buffer is missing
+[CLAP_PLUGIN_ERROR] an audio channel buffer is missing
+[CLAP_PLUGIN_ERROR] no main audio output
+[CLAP_PLUGIN_ERROR] an audio channel buffer is missing
+[CLAP_PLUGIN_ERROR] input and output buffers overlap in a way that cannot be processed
+test unsupported_configurations_and_buffers_are_refused_cleanly ... ok
+test instances_are_independent ... ok
+test nan_and_huge_input_is_sanitized_exactly_as_the_engine_does ... ok
+test the_allocation_guard_observes_the_statically_linked_adapter ... ok
+test a_state_loaded_while_processing_replaces_the_patch_at_a_block_boundary_and_keeps_the_history ... ok
+test same_sample_events_keep_their_order_and_the_block_length_is_the_next_blocks_first_sample ... ok
+test over_budget_out_of_order_and_malformed_event_lists_are_rejected_as_a_whole ... ok
+test zero_frame_calls_and_flushes_apply_parameters_only ... ok
+test the_plugin_sleeps_only_when_everything_is_at_rest_and_wakes_for_input_and_parameters ... ok
+test process_flush_and_reset_do_not_allocate_or_free_under_worst_case_load ... ok
+test audio_and_dense_automation_match_the_engine_in_every_layout_rate_and_block_size ... ok
+test buffers_that_share_memory_are_processed_exactly_or_refused ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests/mut09_clap_editor_path.rs (target/debug/deps/mut09_clap_editor_path-dd7e3dfd1998c89a)
+
+running 21 tests
+test a_host_that_keeps_refusing_reports_does_not_hold_back_the_edits ... ok
+test automation_of_a_patch_that_has_been_replaced_is_not_published_on_the_new_one ... ok
+test an_edit_made_after_a_restore_waits_for_the_restore_to_arrive ... ok
+test an_editor_patch_load_is_refused_whole_when_it_cannot_be_taken ... ok
+test a_value_the_audio_thread_publishes_after_a_patch_was_posted_does_not_land_on_it ... ok
+test an_edit_queued_before_a_restore_cannot_override_it ... ok
+test an_editor_gesture_reaches_the_engine_and_the_host_exactly_once ... ok
+test a_value_the_full_backlog_refuses_is_not_published_either ... ok
+test many_restores_and_edits_interleaved_always_end_on_the_newest_writer ... ok
+test a_host_that_refuses_for_a_while_still_gets_every_gesture ... ok
+test a_full_host_output_queue_delays_events_but_loses_none_and_keeps_their_order ... ok
+test a_flood_of_edits_is_bounded_visible_and_never_breaks_a_gesture ... ok
+test the_plugin_does_not_go_to_sleep_on_an_edit_the_host_has_not_taken ... ok
+test a_queued_edit_is_never_stranded_however_many_patches_are_loaded_before_the_next_block ... ok
+test a_restore_the_audio_thread_never_took_survives_deactivation ... ok
+test deactivation_settles_a_load_that_no_block_took ... ok
+test an_editor_edit_wakes_a_sleeping_plugin_and_survives_a_rejected_event_set ... ok
+test a_patch_the_editor_loads_is_one_set_at_one_block_boundary_and_the_host_is_told_on_its_main_thread ... ok
+test editor_threads_and_restores_running_concurrently_stay_consistent ... ok
+test a_saved_state_is_never_a_mixture_while_patches_are_loaded_and_automation_runs ... ok
+test the_telemetry_and_the_meter_the_editor_reads_are_the_plugin_s_real_frames ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/mut09_clap_gui.rs (target/debug/deps/mut09_clap_gui-a47037226c4feec3)
+
+running 1 test
+[CLAP_PLUGIN_ERROR] no editor window
+[CLAP_PLUGIN_ERROR] unsupported GUI configuration
+[CLAP_PLUGIN_ERROR] GUI already created
+[CLAP_PLUGIN_ERROR] unsupported scale
+[CLAP_PLUGIN_ERROR] unsupported scale
+[CLAP_PLUGIN_ERROR] parent already set
+[CLAP_PLUGIN_ERROR] size outside the supported range
+[CLAP_PLUGIN_ERROR] no editor window
+[CLAP_PLUGIN_ERROR] GUI already created
+[CLAP_PLUGIN_ERROR] unsupported scale
+[CLAP_PLUGIN_ERROR] unsupported scale
+[CLAP_PLUGIN_ERROR] parent already set
+[CLAP_PLUGIN_ERROR] size outside the supported range
+[CLAP_PLUGIN_ERROR] no editor window
+[CLAP_PLUGIN_ERROR] GUI already created
+[CLAP_PLUGIN_ERROR] unsupported scale
+[CLAP_PLUGIN_ERROR] unsupported scale
+[CLAP_PLUGIN_ERROR] parent already set
+[CLAP_PLUGIN_ERROR] size outside the supported range
+[CLAP_PLUGIN_ERROR] no editor window
+test editor_embeds_resizes_and_tears_down_in_a_native_parent ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.85s
+
+     Running unittests src/lib.rs (target/debug/deps/mut_core-191d669fb0c0fa2d)
+
+running 79 tests
+test analysis::tests::difference_and_correlation_helpers ... ok
+test analysis::tests::rng_is_deterministic_and_in_range ... ok
+test engine::tests::ceiling_is_linear_below_the_knee_monotonic_and_bounded ... ok
+test engine::tests::input_sanitizing ... ok
+test params::tests::defaults_are_the_neutral_patch_of_the_contract ... ok
+test events::tests::admission_rules ... ok
+test params::tests::every_step_of_stepped_parameters_survives_normalization ... ok
+test params::tests::ids_keys_and_indices_are_the_contract ... ok
+test engine::tests::smoothers_snap_exactly_and_the_bypass_ramp_has_exact_ends ... ok
+test presets::tests::the_library_covers_every_operator_alone_and_stacked ... ok
+test rt::tests::backlog_keeps_gestures_whole_and_coalesces_values_when_full ... ok
+test params::tests::patch_setters_canonicalize ... ok
+test params::tests::text_round_trips ... ok
+test rt::tests::edit_ages_wrap ... ok
+test params::tests::mappings_round_trip_and_clamp ... ok
+test rt::tests::edit_events_carry_plain_values_bit_for_bit ... ok
+test rt::tests::meter_accumulates_peaks_until_taken_and_round_trips_every_field ... ok
+test rt::tests::queue_is_fifo_bounded_and_reports_full ... ok
+test presets::tests::reference_is_the_default_and_the_only_neutral_preset ... ok
+test spectral::diffusion::tests::a_single_bin_spreads_with_the_kernel_and_the_frame_rotation ... ok
+test rt::tests::shared_params_hold_plain_values ... ok
+test rt::tests::telemetry_ring_is_lossy_ordered_and_shows_gaps ... ok
+test params::tests::typed_values_mean_what_the_display_shows ... ok
+test presets::tests::every_preset_is_a_valid_distinct_document ... ok
+test spectral::diffusion::tests::endpoints_stay_real_and_receive_nothing ... ok
+test spectral::diffusion::tests::integer_kernels_are_triangular_and_sum_to_the_amount ... ok
+test spectral::erosion::tests::a_seed_change_keeps_the_current_values_and_glides_to_the_new_pattern ... ok
+test spectral::diffusion::tests::zero_amount_is_the_identity_bit_for_bit ... ok
+test spectral::feedback::tests::integer_and_fractional_drift_land_where_the_formula_says ... ok
+test spectral::feedback::tests::recurrence_matches_its_closed_form_and_is_capped ... ok
+test spectral::feedback::tests::drift_never_writes_endpoints_or_wraps_and_never_grows_the_norm ... ok
+test spectral::erosion::tests::hash_is_reproducible_uniform_and_independent_per_stream ... ok
+test spectral::erosion::tests::gains_are_bounded_and_zero_erosion_does_not_leak_the_mask ... ok
+test rt::tests::mailbox_delivers_whole_patches_once ... ok
+test spectral::feedback::tests::zero_feedback_is_the_current_frame_bit_for_bit ... ok
+test spectral::feedback::tests::zero_drift_rotates_in_place_and_keeps_endpoints_real ... ok
+test spectral::erosion::tests::pattern_follows_the_formula_and_interpolates_values ... ok
+test engine::tests::prepare_validates_its_spec ... ok
+test spectral::erosion::tests::rotors_are_unit_and_leave_the_endpoints_real ... ok
+test spectral::phase::tests::instantaneous_bin_recovers_an_off_bin_advance ... ok
+test spectral::phase::tests::matching_is_nearest_unclaimed_within_two_bins_lower_on_ties ... ok
+test spectral::phase::tests::peaks_plateaus_floor_and_endpoints ... ok
+test spectral::phase::tests::wrap_is_principal_and_total ... ok
+test spectral::replicate::tests::a_matched_peak_advances_by_the_mapped_instantaneous_frequency ... ok
+test spectral::phase::tests::instantaneous_bin_refuses_missing_history ... ok
+test spectral::replicate::tests::mirror_reverses_the_lobe_and_conjugates_its_relative_phase ... ok
+test spectral::replicate::tests::out_of_band_targets_are_dropped_not_folded ... ok
+test spectral::telemetry::tests::full_scale_calibration ... ok
+test spectral::replicate::tests::a_translated_lobe_lands_shifted_with_its_shape_and_never_grows_the_norm ... ok
+test spectral::stft::tests::sizes_that_cannot_overlap_by_four_are_refused ... ok
+test spectral::replicate::tests::neutral_controls_copy_the_spectrum_bit_for_bit ... ok
+test spectral::stft::tests::a_bin_centred_cosine_has_the_documented_coefficient ... ok
+test rt::tests::telemetry_ring_never_tears_under_a_real_writer ... ok
+test spectral::stft::tests::window_is_periodic_sqrt_hann_and_its_square_sums_to_two ... ok
+test spectral::telemetry::tests::bands_cover_30_hz_to_nyquist_in_order_for_every_rate ... ok
+test spectral::replicate::tests::weights_are_convex ... ok
+test spectral::telemetry::tests::pooling_takes_maxima_links_channels_and_averages_the_mask ... ok
+test spectral::tests::i_pow_is_exact_for_negative_and_large_exponents ... ok
+test spectral::stft::tests::non_finite_spectra_add_nothing ... ok
+test spectral::tests::sizes_are_the_contract ... ok
+test spectral::tests::taper_and_smoothstep_edges ... ok
+test spectral::transient::tests::blend_is_convex_and_exact_at_its_ends ... ok
+test spectral::transient::tests::flux_is_one_out_of_silence_zero_when_steady_and_bounded ... ok
+test spectral::warp::tests::rapid_changes_honour_the_latest_request ... ok
+test state::tests::floats_round_trip_exactly ... ok
+test state::tests::presets_round_trip_and_enforce_their_limits ... ok
+test spectral::transient::tests::envelope_attacks_in_one_hop_and_decays_with_45_ms ... ok
+test spectral::warp::tests::maps_match_their_formulas ... ok
+test spectral::warp::tests::bend_is_monotonic_for_every_shape ... ok
+test spectral::warp::tests::identity_and_band_tests ... ok
+test state::tests::the_default_state_is_the_golden_document ... ok
+test spectral::warp::tests::mode_change_fades_out_two_frames_switches_and_fades_in_two ... ok
+test state::tests::strict_validation_rejects_every_kind_of_bad_document ... ok
+test rt::tests::queue_survives_a_real_producer_and_consumer ... ok
+test analysis::tests::band_and_weighted_levels_add_up ... ok
+test engine::tests::layout_and_length_errors_silence_the_output_and_change_nothing ... ok
+test engine::tests::an_injected_fault_zeroes_the_wet_frame_counts_and_leaves_the_dry_path_alone ... ok
+test analysis::tests::tone_measurements_find_an_off_grid_sine ... ok
+test analysis::tests::stimuli_are_reproducible_bounded_and_audible ... ok
+
+test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running tests/mut01_stft.rs (target/debug/deps/mut01_stft-f0a5943e266152b0)
+
+running 10 tests
+test the_squared_window_overlaps_to_exactly_two ... ok
+test prepare_refuses_unsupported_rates_and_layouts ... ok
+test impulses_come_out_exactly_n_frames_later_from_the_first_sample_on ... ok
+test the_tail_drains_to_exact_zero_and_reset_restarts_the_timeline ... ok
+test dc_nyquist_chirp_and_silence ... ok
+test neutral_reconstruction_nulls_at_every_rate_mono_and_stereo ... ok
+test production_analysis_frames_match_the_direct_dft ... ok
+test separate_buffers_in_place_and_any_block_size_give_the_same_bits ... ok
+test the_reference_model_itself_reconstructs ... ok
+test the_neutral_wet_path_is_the_transform_not_a_dry_shortcut ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/mut02_remap.rs (target/debug/deps/mut02_remap-bc9617c75dc3ec1f)
+
+running 11 tests
+test zero_replication_adds_no_branches_and_warp_stays_exact_at_zero_shape ... ok
+test below_the_peak_floor_only_the_identity_branch_plays ... ok
+test during_a_mode_change_the_unwarped_part_keeps_playing ... ok
+test rapid_toggles_follow_the_latest_request_without_faults ... ok
+test a_mode_change_fades_out_switches_and_fades_in ... ok
+test mono_equals_stereo_left_and_identical_channels_stay_identical ... ok
+test content_mapped_out_of_the_band_disappears_instead_of_folding ... ok
+test broad_noise_stays_finite_and_never_grows_the_frame_norm ... ok
+test lobe_placement_evidence_for_adr_0003 ... ok
+test replication_makes_three_components_at_the_interval ... ok
+test steady_tones_land_where_the_maps_say ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+
+     Running tests/mut03_operators.rs (target/debug/deps/mut03_operators-de20ee68ad97e58c)
+
+running 13 tests
+test zero_feedback_leaves_nothing_behind ... ok
+test a_seed_change_glides_instead_of_jumping ... ok
+test subnormal_input_and_reset ... ok
+test the_tail_is_real_finite_and_within_the_reported_bound ... ok
+test nothing_comes_out_of_silence_for_any_patch ... ok
+test the_memory_is_cleared_after_exactly_512_silent_frames ... ok
+test each_operator_alone_keeps_its_own_tight_bound ... ok
+test phase_mutation_rotates_without_changing_any_magnitude ... ok
+test erosion_follows_the_seeded_mask_and_evolves_with_the_clock ... ok
+test diffusion_matches_the_literal_scatter_and_spreads_an_isolated_tone ... ok
+test the_stack_composes_in_the_documented_order ... ok
+test the_frame_norm_never_exceeds_the_bound_under_random_controls ... ok
+test feedback_matches_the_recurrence_and_its_closed_form ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.73s
+
+     Running tests/mut04_gain_transients.rs (target/debug/deps/mut04_gain_transients-502ce90b39893c01)
+
+running 9 tests
+test full_bypass_is_bit_exact_and_keeps_the_latency ... ok
+test wet_gain_acts_on_the_wet_signal_only ... ok
+test the_wet_signal_never_exceeds_the_ceiling_and_the_counters_are_real ... ok
+test rapid_bypass_toggles_retarget_from_where_they_are ... ok
+test neutral_dry_wet_and_any_mix_null_against_the_delayed_input ... ok
+test the_bypass_ramp_is_linear_five_milliseconds_and_exact_at_both_ends ... ok
+test legal_headroom_passes_dry_and_invalid_input_is_sanitized_and_counted ... ok
+test the_detector_is_linked_and_zero_protect_leaks_nothing ... ok
+test protect_restores_attacks_measurably_and_leaves_steady_tones_alone ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests/mut05_timeline.rs (target/debug/deps/mut05_timeline-583548c9d590521b)
+
+running 10 tests
+test same_sample_events_apply_in_delivered_order ... ok
+test a_zero_frame_flush_moves_targets_without_moving_time ... ok
+test at_rest_waits_for_the_mode_fade_the_seed_glide_and_the_smoothers ... ok
+test spectral_controls_are_read_when_a_frame_completes ... ok
+test the_end_boundary_offset_is_the_first_sample_of_the_next_block ... ok
+test returning_every_control_to_neutral_returns_to_the_exact_neutral_path ... ok
+test rapid_mode_and_seed_automation_is_deterministic_and_bounded ... ok
+test malformed_and_oversized_event_sets_are_rejected_as_a_whole ... ok
+test a_mix_event_starts_its_glide_at_exactly_its_sample ... ok
+test any_block_partition_of_the_same_stream_gives_the_same_bits ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/mut06_realtime.rs (target/debug/deps/mut06_realtime-ab3048690781709f)
+
+running 5 tests
+test the_guard_itself_counts ... ok
+test the_transports_do_not_allocate_on_the_audio_side ... ok
+test memory_is_fixed_and_does_not_depend_on_the_block_size ... ok
+test edits_restores_queries_and_telemetry_stay_coherent_under_real_concurrency ... ok
+test processing_never_allocates_or_frees ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests/mut07_state.rs (target/debug/deps/mut07_state-9971e11d0dd70f6a)
+
+running 7 tests
+test golden_identities ... ok
+test a_restore_supersedes_older_edits_and_later_automation_wins ... ok
+test a_rejected_document_changes_nothing_in_a_running_engine ... ok
+test reset_clears_every_history_and_keeps_the_patch ... ok
+test instances_are_isolated ... ok
+test documents_are_portable_and_every_factory_preset_round_trips ... ok
+test loading_on_a_running_engine_keeps_the_history_and_applies_one_coherent_set ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/mut12_resilience.rs (target/debug/deps/mut12_resilience-fc3fd157f2a41b07)
+
+running 5 tests
+test engines_can_be_created_and_destroyed_repeatedly ... ok
+test wet_only_output_never_passes_the_ceiling_under_abuse ... ok
+test the_same_scenario_replays_bit_for_bit ... ok
+test randomized_abuse_stays_finite_bounded_and_fault_free ... ok
+test every_factory_preset_survives_every_stimulus_without_faults ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.33s
+
+     Running unittests src/lib.rs (target/debug/deps/mut_editor-d078af15b9ff9468)
+
+running 29 tests
+test port::tests::well_formed_accepts_whole_gestures_only ... ok
+test port::tests::loopback_records_and_can_refuse ... ok
+test spectrogram::tests::a_counter_that_starts_over_is_marked_as_a_restart_not_as_a_gap ... ok
+test library::tests::invalid_and_oversized_files_are_refused ... ok
+test spectrogram::tests::a_jump_in_the_frame_index_is_a_gap_column_and_is_counted ... ok
+test spectrogram::tests::the_colour_scale_is_calibrated_in_dbfs_and_only_gets_brighter ... ok
+test transfer::tests::dropped_ranges_are_where_the_target_leaves_the_band ... ok
+test transfer::tests::points_are_placed_on_log_axes ... ok
+test spectrogram::tests::the_newest_frame_is_described_from_its_own_numbers ... ok
+test transfer::tests::every_curve_is_the_engines_own_route_map ... ok
+test spectrogram::tests::columns_and_bands_map_to_the_rectangle ... ok
+test spectrogram::tests::consecutive_frames_are_columns_in_order_with_the_frames_own_values ... ok
+test ui::tests::details_are_the_controls_own_units_converted ... ok
+test ui::tests::the_hold_is_the_largest_recent_reading_and_nothing_else ... ok
+test ui::tests::the_reasons_follow_what_the_engine_does_with_the_values ... ok
+test views::tests::the_time_axis_counts_frames_of_512_samples ... ok
+test ui::tests::every_parameter_has_exactly_one_place ... ok
+test transfer::tests::identity_is_stated_and_carries_no_warped_weight ... ok
+test ui::tests::tooltips_say_when_a_change_is_heard ... ok
+test views::tests::levels_read_in_decibels ... ok
+test spectrogram::tests::polling_takes_what_was_published_and_discards_what_an_earlier_editor_left ... ok
+test transfer::tests::the_pivot_is_the_engines_limited_pivot_and_points_are_the_band_edges ... ok
+test spectrogram::tests::empty_places_are_transparent_and_silence_is_the_floor_colour ... ok
+test window::pin::tests::the_helper_ends_when_the_creation_it_brackets_unwinds ... ok
+test spectrogram::tests::memory_is_bounded_and_the_oldest_columns_leave_first ... ok
+test spectrogram::tests::a_plot_shorter_than_the_bands_shows_the_loudest_band_of_each_row ... ok
+test library::tests::names_are_sanitized_and_empty_names_refused ... ok
+test library::tests::save_list_load_roundtrip_without_leftovers ... ok
+test library::tests::never_overwrites_without_confirmation ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.03s
+
+     Running tests/mut08_editor.rs (target/debug/deps/mut08_editor-155d04220a532af4)
+
+running 27 tests
+test host_automation_and_restores_show_up_and_are_never_echoed ... ok
+test a_port_without_telemetry_says_so_and_shows_no_level_and_no_spectrum ... ok
+test one_screen_shows_every_control_and_drawing_sends_nothing ... ok
+test dragging_a_slider_is_exactly_one_gesture ... ok
+test no_patch_is_loaded_while_a_gesture_is_open_or_when_the_plugin_refuses ... ok
+test a_full_ring_drops_frames_and_the_editor_shows_how_many ... ok
+test a_restore_during_a_drag_ends_the_gesture_and_wins ... ok
+test a_full_edit_queue_is_visible_and_breaks_nothing ... ok
+test the_mode_buttons_and_bypass_are_whole_edits_by_pointer_and_keyboard ... ok
+test the_transfer_curve_is_the_warp_map_of_the_current_values ... ok
+test a_skipped_frame_is_a_marked_gap_that_is_counted_and_never_bridged ... ok
+test closing_in_the_middle_of_a_drag_ends_the_gesture_and_stops_the_frames ... ok
+test silent_input_is_shown_as_silence ... ok
+test a_reopened_editor_shows_nothing_old_as_current ... ok
+test presets_load_as_one_atomic_patch_never_as_gestures ... ok
+test typed_values_take_units_clamp_and_reject_nonsense ... ok
+test inactive_controls_say_why_stay_editable_and_wake_up ... ok
+test when_the_audio_stops_the_picture_stands_still_and_says_so ... ok
+test every_gesture_stream_of_a_long_mixed_session_is_well_formed ... ok
+test the_readouts_are_the_engines_measurements ... ok
+test the_erosion_mask_is_the_engines_own_gains_and_only_while_erosion_is_on ... ok
+test at_the_initial_size_nothing_is_clipped_or_overlapping_at_any_scale ... ok
+test the_audio_is_bit_identical_whatever_the_editor_does ... ok
+test the_spectrograms_show_exactly_the_frames_the_engine_published ... ok
+test every_slider_takes_drag_wheel_keys_text_and_reset_as_whole_gestures ... ok
+test presets_save_load_and_never_overwrite_silently ... ok
+test the_minimum_size_and_high_dpi_keep_every_control_reachable ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.52s
+
+     Running tests/mut08_editor_open.rs (target/debug/deps/mut08_editor_open-e7fb6c9e05dc3695)
+
+running 2 tests
+test unsupported_parents_are_refused_without_touching_the_window_system ... ok
+test a_failed_open_on_a_missing_x11_parent_leaves_the_process_alive ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running unittests src/lib.rs (target/debug/deps/mutation_vst3-13add924964fd9c5)
+
+running 6 tests
+test tests::a_call_that_finds_the_engine_taken_is_silent_and_counted ... ok
+test tests::overlap_is_about_shared_memory ... ok
+test tests::a_resize_request_survives_a_host_that_calls_back_before_it_answers ... ok
+test util::tests::strings_are_bounded_and_terminated ... ok
+test util::tests::try_cell_never_gives_two_guards ... ok
+test tests::value_text_leaves_the_unit_to_the_host ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/mut10_vst3_abi.rs (target/debug/deps/mut10_vst3_abi-3616b3cae2bb3f0a)
+
+running 23 tests
+test factory_exports_two_classes_with_the_stable_effect_identity ... ok
+test editor_edits_reach_the_host_as_gestures_and_a_restore_supersedes_queued_ones ... ok
+test one_audio_input_one_audio_output_mono_or_stereo_and_32_bit_only ... ok
+test reference_counts_return_to_zero_and_host_objects_are_let_go ... ok
+test latency_is_the_fft_size_always_and_the_tail_is_the_finite_bound ... ok
+test a_call_without_samples_is_a_flush_and_takes_no_time ... ok
+test an_offset_equal_to_the_block_length_is_the_next_blocks_first_sample ... ok
+test the_nineteen_parameters_are_the_schema_with_truthful_flags_text_and_steps ... ok
+test telemetry_and_the_meter_cross_the_link_only_while_the_editor_asks ... ok
+test state_is_the_core_document_in_both_streams_and_rejections_change_nothing ... ok
+test queues_are_merged_by_offset_then_id_and_the_later_point_of_a_queue_wins ... ok
+test non_finite_and_huge_input_is_sanitized_like_the_engine_does ... ok
+test a_state_loaded_in_the_middle_of_a_call_is_not_lost_to_that_calls_automation ... ok
+test a_patch_loaded_in_the_editor_reaches_the_engine_as_one_set_and_the_host_hears_every_change ... ok
+test over_budget_and_malformed_sets_are_rejected_whole_and_counted ... ok
+test unusable_buffers_fail_the_call_silence_what_is_writable_and_leave_the_engine_alone ... ok
+test the_allocation_guard_observes_the_statically_linked_adapter ... ok
+test two_instances_run_side_by_side_without_hearing_each_other ... ok
+test loads_queries_and_audio_on_four_threads_never_show_half_a_patch ... ok
+test a_state_loaded_while_processing_keeps_the_history_and_is_ordered_against_automation ... ok
+test process_does_not_allocate_or_free_under_worst_case_load ... ok
+test silence_flags_follow_the_tail_and_never_cover_sound ... ok
+test audio_matches_the_engine_bit_for_bit_for_every_layout_and_block_size ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/mut10_vst3_gui.rs (target/debug/deps/mut10_vst3_gui-223e0ddf85c75207)
+
+running 1 test
+test view_embeds_resizes_and_tears_down_in_a_native_parent ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.48s
+
+     Running unittests src/main.rs (target/debug/deps/xtask-03a29b6cb791e5d0)
+
+running 23 tests
+test abi::tests::bad_arguments_have_their_own_exit_code ... ok
+test abi::tests::the_performance_is_well_formed ... ok
+test bench::tests::the_worst_patch_is_the_stack_of_the_tdd_and_the_automation_keeps_it ... ok
+test offline::tests::unsupported_files_are_refused_with_a_reason ... ok
+test abi::tests::the_normalized_round_trip_is_reported_not_hidden ... ok
+test package::tests::names_and_layouts_are_the_documented_ones ... ok
+test bench::tests::quantiles_are_order_statistics ... ok
+test listen::tests::the_set_covers_every_preset_its_named_material_and_every_operator ... ok
+test listen::tests::a_tail_is_written_to_its_last_audible_sample_and_the_body_is_never_cut ... ok
+test package::tests::install_goes_only_where_told_verifies_first_and_never_overwrites_silently ... ok
+test package::tests::install_never_writes_through_a_link_that_points_nowhere ... ok
+test soak::tests::plans_cover_every_rate_layout_and_mode ... ok
+test soak::tests::random_patches_and_events_respect_their_mode ... ok
+test package::tests::verification_fails_closed_on_any_deviation ... ok
+test offline::tests::wav_files_round_trip_without_any_change_of_level ... ok
+test offline::tests::a_timeline_is_applied_at_its_sample_and_bad_requests_are_refused ... ok
+test soak::tests::creating_and_destroying_engines_does_not_grow_the_process ... ok
+test listen::tests::the_measures_read_a_known_signal ... ok
+test offline::tests::alignment_and_tail_do_what_they_say ... ok
+test abi::tests::the_comparison_catches_a_single_bit_and_silence ... ok
+test soak::tests::the_generator_counts_exactly_what_the_engine_calls_invalid ... ok
+test soak::tests::a_round_of_each_mode_passes_and_replays_through_the_engine ... ok
+test bench::tests::every_scenario_runs_through_the_engine_without_allocating ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.78s
+
+   Doc-tests mutation_clap
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mut_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mut_editor
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mutation_vst3
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

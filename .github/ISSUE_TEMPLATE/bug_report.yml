@@ -1,0 +1,99 @@
+name: Bug report
+description: Something crashes, sounds wrong, or behaves differently from the user guide.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If a preset, an input file or a host project is needed to reproduce
+        the bug, attach one you made yourself; do not attach commercial sample libraries or other
+        people's music. If the plugin fails to load, scan or show its editor in one particular
+        host, please use the "Host compatibility" form instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? For audio problems, describe what you heard (click, zipper noise, a level jump, a tail that does not end, sound out of silence, dry and wet out of line, distortion, silence).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, ideally from the default patch or a factory preset. Name the preset, the kind of input and the controls you changed. If it reproduces offline, give the command (`cargo xtask render ...`), with a built-in stimulus if possible.
+      placeholder: |
+        1. Load the factory preset "Recursive Decay"
+        2. Feed a drum loop and sweep Drift from -8 to 8
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: preset
+    attributes:
+      label: Preset or state
+      description: Paste the contents of an exported `.mutationpreset` file (it is small JSON text), if the bug depends on the settings.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or logs
+      description: The host's plugin log or terminal output, a crash report, or validator output.
+      render: text
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      multiple: true
+      options:
+        - Reconstruction, latency and dry/wet alignment
+        - Warp (Bend, Translate, Mirror)
+        - Replication
+        - Diffusion
+        - Erosion and Phase Mutation (Density, Evolution, Seed)
+        - Feedback and tail
+        - Transient protection
+        - Mix, Wet Gain, Bypass and the wet ceiling
+        - Factory presets
+        - Automation and parameters
+        - State, sessions and preset files
+        - Editor (window, spectrograms, transfer curve, controls, meters)
+        - Performance (CPU, dropouts)
+        - Package and installation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Plugin format
+      multiple: true
+      options:
+        - CLAP
+        - VST3
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version shown by your host for Mutation, the release you downloaded, or the commit (`git rev-parse --short HEAD`).
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and version, host (DAW) and its version, sample rate and buffer size, mono or stereo track, audio interface and driver, graphics card and display scale if the editor is involved.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report contains no copyrighted material I do not own.
+          required: true

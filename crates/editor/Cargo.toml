@@ -1,0 +1,30 @@
+[package]
+name = "mutation-editor"
+description = "Mutation shared native editor (egui, embedded in a host child window)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+name = "mut_editor"
+
+[dependencies]
+mut-core.workspace = true
+egui = { version = "=0.37.0", default-features = false, features = ["default_fonts"] }
+egui-baseview = { version = "=0.9.0", default-features = false, features = ["opengl", "tracing"] }
+baseview = { version = "=0.4.2", features = ["opengl"] }
+raw-window-handle = "=0.6.2"
+
+[dev-dependencies]
+egui_kittest = { version = "=0.37.0", default-features = false }
+
+# The screenshot example (examples/mut08_screenshots.rs) embeds the editor in a real X11 window.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+x11rb = "=0.14.0"
+
+[lints]
+workspace = true

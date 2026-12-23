@@ -1,0 +1,12 @@
+   Compiling mutation-core v0.1.0 (<repo>/crates/core)
+   Compiling xtask v0.1.0 (<repo>/xtask)
+    Finished `release` profile [optimized] target(s) in 8.85s
+     Running `target/release/xtask package`
+   Compiling mutation-clap v0.1.0 (<repo>/crates/clap)
+    Finished `release` profile [optimized] target(s) in 0.86s
+packaged <repo>/dist/mutation-0.1.0-linux-x86_64
+206889d3a5ebe78984dd6b81d7917bec6aada920df23f6d4fe8f11dea2c40e17  INSTALL.txt
+8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef  LICENSE
+14cb9874676925b367935f78ed1c8dbc33f359ce9d31f066069d623c47f6478e  Mutation.clap
+69788cdcfddaa339e694323f967acd1a0e7c009363fcc72ec033c9a23a297942  Mutation.vst3/Contents/x86_64-linux/Mutation.so
+a84216ace18e0c2d9d1b8e32f7dcecbabb205504d981217f0b11f7339543f329  THIRD-PARTY-NOTICES.md

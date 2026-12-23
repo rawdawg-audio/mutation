@@ -1,0 +1,3 @@
+    Checking mutation-clap v0.1.0 (<repo>/crates/clap)
+    Checking mutation-vst3 v0.1.0 (<repo>/crates/vst3)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 0.67s

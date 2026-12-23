@@ -1,0 +1,85 @@
+name: Host compatibility
+description: Mutation does not scan, load as an effect, pass audio, report its latency, show its editor, automate or restore correctly in a particular host.
+title: "[Host]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mutation is a standard CLAP and VST3 audio effect and contains no host-specific code. A
+        report here helps to tell a plugin defect from a host limitation: the more exactly you
+        describe what the host did, the better. If you can, also run a validator
+        (`clap-validator validate "Mutation.clap"`, `pluginval --strictness-level 10
+        "Mutation.vst3"`) and paste its output.
+  - type: input
+    id: host
+    attributes:
+      label: Host
+      description: Name and exact version of the DAW or host.
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Plugin format
+      multiple: true
+      options:
+        - CLAP
+        - VST3
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where does it go wrong?
+      multiple: true
+      options:
+        - Scanning (not listed, blocklisted, crashes the scan)
+        - Loading or inserting (not offered as an effect, refused mono or stereo layout)
+        - Audio (silence, wrong channels, wrong level, cut-off tail)
+        - Latency and delay compensation (the track is late or early, bypass shifts the audio)
+        - Opening, resizing or closing the editor
+        - Parameters and automation
+        - Bypass
+        - Saving and reopening a session
+        - Offline rendering / export
+        - Removing or updating the plugin
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Steps, what you expected and what the host did instead. Does the other plugin format behave the same in this host? Does another host behave the same?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Host log, crash report or validator output
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Mutation version
+      description: The release you installed or the commit you built.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and version, desktop session (X11, Wayland/XWayland) on Linux, graphics card and driver, sample rate and buffer size.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I did not attach host or plugin binaries, or licence keys.
+          required: true
