@@ -1,7 +1,8 @@
 # Mutation — progress and evidence log
 
-Branch: `mutation-0.1`, committed locally on top of `a5fad15` ("Add files via upload") at the owner's request.
-**Nothing is pushed, tagged, released or installed.** Last updated 2026-12-23.
+Branch: `mutation-0.1`, committed on top of `a5fad15` ("Add files via upload") and pushed with a pull request
+against `main`, both at the owner's request. **Nothing is merged, tagged, released or installed.** Last updated
+2026-12-23.
 Contract: [Mutation-TDD.md](Mutation-TDD.md). Plan: [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 Decisions: [docs/adr/](docs/adr/). Evidence: [docs/verification/](docs/verification/README.md).
 
@@ -167,7 +168,8 @@ failed about once in twenty runs on one core while the machine was busy. They no
    widened to 16 bits; two ordering changes in the adapters (ADR 0001, 0005).
 5. **May the validators be downloaded and run** (`clap-validator`, `pluginval`; build the Steinberg validator)?
 6. **May a branch be pushed so that CI runs** (native Ubuntu and Windows MSVC), and later the release dry run?
-   The work is committed on the local branch `mutation-0.1`; no remote has it.
+   Answered on 2026-12-23: the branch `mutation-0.1` is pushed and has a pull request. The CI results of that
+   pull request are not recorded here yet; the release dry run is still not authorized.
 7. **Windows host journey:** on which account or isolated profile, if at all.
 8. **Release dry run by default:** a manual dispatch of the release workflow is a dry run unless told otherwise
    (stricter than Attractor's default). Keep or align.
