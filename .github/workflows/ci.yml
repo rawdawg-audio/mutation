@@ -170,11 +170,15 @@ jobs:
       - name: Checksums verify
         run: cd "dist/$PACKAGE" && sha256sum -c SHA256SUMS
       # The package is copied out of the build tree first: what is loaded is what was packaged.
+      # RUNNER_TEMP is a Windows path here (D:\a\_temp) and GNU tar reads the backslashes in a
+      # file name as escapes, so tar is given the same directory named the POSIX way.
       - name: ABI smoke test of the unpacked package
         run: |
           set -euo pipefail
-          rm -rf "$RUNNER_TEMP/unpacked" && mkdir -p "$RUNNER_TEMP/unpacked"
-          tar -C dist -cf - "$PACKAGE" | tar -C "$RUNNER_TEMP/unpacked" -xf -
+          unpacked="$(cygpath -u "$RUNNER_TEMP")/unpacked"
+          rm -rf "$unpacked" && mkdir -p "$unpacked"
+          tar -C dist -cf - "$PACKAGE" | tar -C "$unpacked" -xf -
+          test -d "$unpacked/$PACKAGE"
           cargo xtask abi-smoke --package "$RUNNER_TEMP/unpacked/$PACKAGE" --expect-version "$VERSION"
       - name: Release logic (negative cases, on the real package too)
         run: python scripts/test_release_scripts.py --package
