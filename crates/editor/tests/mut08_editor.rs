@@ -1131,7 +1131,9 @@ fn the_transfer_curve_is_the_warp_map_of_the_current_values() {
     port.host_restores(&Patch::default().with(P::Replication, 0.6).with(P::IntervalSt, 7.0));
     h.run();
     let t = h.state().ui.transfer().unwrap().clone();
-    let ratio = (7.0f64 / 12.0).exp2();
+    // Computed at run time, like the view's: a compiler may fold `exp2` of a literal with another routine
+    // than the platform's own, and the two differ in the last bit with the MSVC runtime.
+    let ratio = (std::hint::black_box(7.0f64) / 12.0).exp2();
     for i in 0..POINTS {
         assert_eq!(t.route(RouteKind::CopyUp).mapped[i], t.input_hz[i] * ratio);
         assert_eq!(t.route(RouteKind::CopyDown).mapped[i], t.input_hz[i] / ratio);
