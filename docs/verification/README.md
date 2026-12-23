@@ -69,7 +69,7 @@ code in 47, 42 and 41 ways; three equivalent mutants survived and are explained 
 | `python3 scripts/check_pins.py` | 0 | 32 requirements pinned, 263 packages from crates.io, actions pinned by commit | `logs/check-pins.txt` |
 | `cargo deny check licenses sources` | 0 | licenses ok, sources ok | `logs/cargo-deny.txt` |
 | `cargo about generate about.hbs` against `THIRD-PARTY-NOTICES.md` | 0 | identical | |
-| `python3 scripts/test_release_scripts.py --package` | 0 | 66 tests | `logs/test-release-scripts.txt` |
+| `python3 scripts/test_release_scripts.py --package` | 0 | 68 tests | `logs/test-release-scripts.txt` |
 | `python3 scripts/mutation_check.py` (in an isolated copy of the tree) | 0 | 68 of 68 killed | `logs/mutation-check.txt`, [mutation.md](mutation.md) |
 | `python3 scripts/rawdawg_journey.py …` | 0 | 47 checks, 0 failed, 2 host findings | `logs/rawdawg-journey.txt`, [rawdawg.md](rawdawg.md) |
 | `python3 scripts/scrub_evidence.py --check` | 0 | 24 files under `docs/verification/`, none names a local directory | |

@@ -102,7 +102,7 @@ No screenshot was taken on Windows or with a hardware GPU driver.
 | ABI smoke on the package | pass: both formats bit-identical to the engine, mono and stereo | pass for the MinGW package, run as a Windows executable; MSVC **NOT RUN** |
 | Install to per-user folders | tested into scratch folders: installs, refuses to overwrite without `--force` (exit 1) | **NOT RUN** |
 | Licences, sources, pins, notices | `cargo deny check licenses sources` passes; every requirement pinned, 263 packages from crates.io, actions pinned by commit; `THIRD-PARTY-NOTICES.md` equals a fresh `cargo about` run | same lock file |
-| Release-script negative tests | 66 tests pass: wrong version, wrong CI commit, failed or missing checks, changed external dependency graph, missing, extra or invalid payload, corrupted checksum, locale and encoding | **NOT RUN** |
+| Release-script negative tests | 68 tests pass: wrong version, wrong CI commit, failed or missing checks, changed external dependency graph, missing, extra or invalid payload, corrupted checksum, locale and encoding | **NOT RUN** |
 | CI workflow | written, pinned, statically checked; **never run** (needs a push, which is not authorized) | same |
 | Release workflow | written; a manual dispatch is a dry run by default; **never run, not even as a dry run** | same |
 

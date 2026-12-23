@@ -78,7 +78,7 @@ The table with evidence, every command and its exit code, the soak numbers and t
 | `cargo xtask abi-smoke --package dist/mutation-0.1.0-linux-x86_64 --expect-version 0.1.0` | 0 | bit-identical to the engine, both formats |
 | `bash scripts/windows_gnu_tests.sh` | 0 | 298 passed in 20 targets as Windows MinGW executables |
 | `python3 scripts/mutation_check.py` (isolated copy) | 0 | 68 of 68 killed |
-| `python3 scripts/test_release_scripts.py --package`, `scripts/check_pins.py`, `cargo deny check licenses sources` | 0, 0, 0 | 66 release-script tests |
+| `python3 scripts/test_release_scripts.py --package`, `scripts/check_pins.py`, `cargo deny check licenses sources` | 0, 0, 0 | 68 release-script tests |
 | embedding tests under `taskset -c 0`, three times each | 0 | also 10 of 10 (CLAP) and 6 of 6 (VST3) with three busy loops on the same core |
 | `python3 scripts/scrub_evidence.py --check` | 0 | no evidence file names a local directory |
 | `python3 scripts/rawdawg_journey.py …` | 0 | 47 checks passed, 2 host findings |

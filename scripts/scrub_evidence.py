@@ -17,43 +17,51 @@ before committing evidence). Files are read and written as UTF-8; bytes that are
 are kept as they are.
 """
 import os
+import re
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def replacements():
-    root = str(ROOT)
-    parent = str(ROOT.parent)
-    home = os.path.expanduser("~")
-    pairs = [(root, "<repo>")]
-    if parent not in ("", "/"):
-        pairs.append((parent + os.sep, "<sibling:"))
-    if home and home not in ("", "/") and home != root:
-        pairs.append((home, "~"))
-    return pairs, parent
+def scrub(text, root=None, home=None, windows=None):
+    """`text` without the local directories. `root`, `home` and `windows` default to this checkout,
+    this user and this system; the tests pass others to check a foreign layout."""
+    root = str(ROOT) if root is None else root
+    home = os.path.expanduser("~") if home is None else home
+    windows = (os.sep == "\\") if windows is None else windows
+    pure = PureWindowsPath if windows else PurePosixPath
+    separator = r"[/\\]" if windows else "/"
 
+    def spellings(path):
+        # A Windows log writes the same directory with either separator (cargo, Git Bash, Python).
+        forward = path.replace("\\", "/")
+        return [path, forward] if windows and forward != path else [path]
 
-def scrub(text):
-    pairs, parent = replacements()
-    out = text.replace(pairs[0][0], pairs[0][1])
+    def is_file_system_root(path):
+        return str(pure(path).parent) == path
+
+    out = text
+    for spelling in spellings(root):
+        out = out.replace(spelling, "<repo>")
     # A sibling checkout: <parent>/<name>/... -> <sibling:name>/...
-    marker = parent + os.sep
-    parts = out.split(marker)
-    if len(parts) > 1:
-        rebuilt = [parts[0]]
-        for part in parts[1:]:
-            name_end = len(part)
-            for i, ch in enumerate(part):
-                if not (ch.isalnum() or ch in "-_."):
-                    name_end = i
-                    break
-            rebuilt.append("<sibling:" + part[:name_end] + ">" + part[name_end:])
-        out = "".join(rebuilt)
-    for old, new in pairs[2:]:
-        out = out.replace(old, new)
+    parent = str(pure(root).parent)
+    if not is_file_system_root(parent):
+        for spelling in spellings(parent):
+            out = re.sub(re.escape(spelling) + separator + r"([\w.-]*)", lambda m: "<sibling:" + m.group(1) + ">", out)
+    if home and not is_file_system_root(home) and home != root:
+        for spelling in spellings(home):
+            out = out.replace(spelling, "~")
     return out
+
+
+def shown(path):
+    """`path` as it is printed: relative to the repository, or by name alone when it is elsewhere
+    (possibly on another drive), so that this tool's own output names no local directory."""
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return Path(path).name
 
 
 def default_files():
@@ -76,7 +84,7 @@ def main(argv):
             if not check:
                 path.write_bytes(cleaned.encode("utf-8", errors="surrogateescape"))
     for path in dirty:
-        print(("holds local paths: " if check else "scrubbed: ") + os.path.relpath(path, ROOT))
+        print(("holds local paths: " if check else "scrubbed: ") + shown(path))
     if check and dirty:
         return 1
     print(f"{len(files)} file(s) looked at, {len(dirty)} {'with local paths' if check else 'rewritten'}")

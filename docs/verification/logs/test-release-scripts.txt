@@ -1,12 +1,12 @@
-.....................holds local paths: ../../../../tmp/tmpiogvew7u/log.txt
-scrubbed: ../../../../tmp/tmpiogvew7u/log.txt
+.......................holds local paths: log.txt
+scrubbed: log.txt
 1 file(s) looked at, 1 rewritten
 1 file(s) looked at, 0 with local paths
-src/engine.rs was changed after an interrupted run left it mutated; it was NOT restored. Compare it with the original in /tmp/tmpx1ls8qb5/target/mutation-backup/src/engine.rs.json, then delete that file.
+src/engine.rs was changed after an interrupted run left it mutated; it was NOT restored. Compare it with the original in /tmp/tmpg9q52rb1/target/mutation-backup/src/engine.rs.json, then delete that file.
 .restored src/engine.rs from an interrupted run
-./tmp/tmpctr7_oo6/target/mutation-backup/src/other.rs.json: unreadable backup of an interrupted run; nothing was restored from it
+./tmp/tmpt1t9uoxm/target/mutation-backup/src/other.rs.json: unreadable backup of an interrupted run; nothing was restored from it
 ...........................................
 ----------------------------------------------------------------------
-Ran 66 tests in 26.301s
+Ran 68 tests in 7.414s
 
 OK

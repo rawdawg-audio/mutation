@@ -914,6 +914,33 @@ class EvidenceScrub(unittest.TestCase):
         self.assertIn("test result: ok. 10 passed; 0 failed", out)
         self.assertEqual(scrub_evidence.scrub(out), out, "scrubbing is idempotent")
 
+    def test_both_windows_spellings_of_a_directory_are_replaced(self):
+        # A foreign layout, so that this runs on every system: a Windows checkout whose logs name
+        # the same directories with backslashes, with forward slashes and with both.
+        text = (
+            "   Compiling x (D:\\a\\mutation\\mutation\\crates\\x)\n"
+            "packaged D:/a/mutation/mutation/dist/p\n"
+            "$ D:\\a\\mutation/rawDAWg/target/release/rawdawg --version\n"
+            "$ D:\\a\\mutation\\attractor\\target\\x.exe\n"
+            "scratch C:\\Users\\runner\\AppData\\Local\\Temp\\x and C:/Users/runner/x\n"
+        )
+        out = scrub_evidence.scrub(text, root="D:\\a\\mutation\\mutation", home="C:\\Users\\runner", windows=True)
+        self.assertEqual(
+            out,
+            "   Compiling x (<repo>\\crates\\x)\n"
+            "packaged <repo>/dist/p\n"
+            "$ <sibling:rawDAWg>/target/release/rawdawg --version\n"
+            "$ <sibling:attractor>\\target\\x.exe\n"
+            "scratch ~\\AppData\\Local\\Temp\\x and ~/x\n",
+        )
+        # The same text is left alone by a POSIX layout that shares none of those directories.
+        self.assertEqual(scrub_evidence.scrub(text, root="/srv/build/mutation", home="/srv/home", windows=False), text)
+
+    def test_a_file_outside_the_repository_is_named_without_its_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(scrub_evidence.shown(Path(tmp) / "log.txt"), "log.txt")
+        self.assertEqual(scrub_evidence.shown(ROOT / "docs" / "verification" / "bench.md"), "docs/verification/bench.md")
+
     def test_check_mode_fails_on_a_file_with_a_local_path_and_changes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             dirty = Path(tmp) / "log.txt"
