@@ -1,0 +1,284 @@
+   Compiling mutation-core v0.1.0 (<repo>/crates/core)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1.32s
+     Running unittests src/lib.rs (target/debug/deps/mut_core-e92c4dc0c20317fd)
+
+running 78 tests
+test analysis::tests::band_and_weighted_levels_add_up ... ok
+test analysis::tests::difference_and_correlation_helpers ... ok
+test analysis::tests::rng_is_deterministic_and_in_range ... ok
+test analysis::tests::stimuli_are_reproducible_bounded_and_audible ... ok
+test analysis::tests::tone_measurements_find_an_off_grid_sine ... ok
+test engine::tests::an_injected_fault_zeroes_the_wet_frame_counts_and_leaves_the_dry_path_alone ... ok
+test engine::tests::ceiling_is_linear_below_the_knee_monotonic_and_bounded ... ok
+test engine::tests::input_sanitizing ... ok
+test engine::tests::layout_and_length_errors_silence_the_output_and_change_nothing ... ok
+test engine::tests::prepare_validates_its_spec ... ok
+test engine::tests::smoothers_snap_exactly_and_the_bypass_ramp_has_exact_ends ... ok
+test events::tests::admission_rules ... ok
+test params::tests::defaults_are_the_neutral_patch_of_the_contract ... ok
+test params::tests::every_step_of_stepped_parameters_survives_normalization ... ok
+test params::tests::ids_keys_and_indices_are_the_contract ... ok
+test params::tests::mappings_round_trip_and_clamp ... ok
+test params::tests::patch_setters_canonicalize ... ok
+test params::tests::text_round_trips ... ok
+test presets::tests::every_preset_is_a_valid_distinct_document ... ok
+test presets::tests::reference_is_the_default_and_the_only_neutral_preset ... ok
+test presets::tests::the_library_covers_every_operator_alone_and_stacked ... ok
+test rt::tests::backlog_keeps_gestures_whole_and_coalesces_values_when_full ... ok
+test rt::tests::edit_ages_wrap ... ok
+test rt::tests::edit_events_carry_plain_values_bit_for_bit ... ok
+test rt::tests::mailbox_delivers_whole_patches_once ... ok
+test rt::tests::meter_accumulates_peaks_until_taken_and_round_trips_every_field ... ok
+test rt::tests::queue_is_fifo_bounded_and_reports_full ... ok
+test rt::tests::queue_survives_a_real_producer_and_consumer ... ok
+test rt::tests::shared_params_hold_plain_values ... ok
+test rt::tests::telemetry_ring_is_lossy_ordered_and_shows_gaps ... ok
+test rt::tests::telemetry_ring_never_tears_under_a_real_writer ... ok
+test spectral::diffusion::tests::a_single_bin_spreads_with_the_kernel_and_the_frame_rotation ... ok
+test spectral::diffusion::tests::endpoints_stay_real_and_receive_nothing ... ok
+test spectral::diffusion::tests::integer_kernels_are_triangular_and_sum_to_the_amount ... ok
+test spectral::diffusion::tests::zero_amount_is_the_identity_bit_for_bit ... ok
+test spectral::erosion::tests::a_seed_change_keeps_the_current_values_and_glides_to_the_new_pattern ... ok
+test spectral::erosion::tests::gains_are_bounded_and_zero_erosion_does_not_leak_the_mask ... ok
+test spectral::erosion::tests::hash_is_reproducible_uniform_and_independent_per_stream ... ok
+test spectral::erosion::tests::pattern_follows_the_formula_and_interpolates_values ... ok
+test spectral::erosion::tests::rotors_are_unit_and_leave_the_endpoints_real ... ok
+test spectral::feedback::tests::drift_never_writes_endpoints_or_wraps_and_never_grows_the_norm ... ok
+test spectral::feedback::tests::integer_and_fractional_drift_land_where_the_formula_says ... ok
+test spectral::feedback::tests::recurrence_matches_its_closed_form_and_is_capped ... ok
+test spectral::feedback::tests::zero_drift_rotates_in_place_and_keeps_endpoints_real ... ok
+test spectral::feedback::tests::zero_feedback_is_the_current_frame_bit_for_bit ... ok
+test spectral::phase::tests::instantaneous_bin_recovers_an_off_bin_advance ... ok
+test spectral::phase::tests::instantaneous_bin_refuses_missing_history ... ok
+test spectral::phase::tests::matching_is_nearest_unclaimed_within_two_bins_lower_on_ties ... ok
+test spectral::phase::tests::peaks_plateaus_floor_and_endpoints ... ok
+test spectral::phase::tests::wrap_is_principal_and_total ... ok
+test spectral::replicate::tests::a_matched_peak_advances_by_the_mapped_instantaneous_frequency ... ok
+test spectral::replicate::tests::a_translated_lobe_lands_shifted_with_its_shape_and_never_grows_the_norm ... ok
+test spectral::replicate::tests::mirror_reverses_the_lobe_and_conjugates_its_relative_phase ... ok
+test spectral::replicate::tests::neutral_controls_copy_the_spectrum_bit_for_bit ... ok
+test spectral::replicate::tests::out_of_band_targets_are_dropped_not_folded ... ok
+test spectral::replicate::tests::weights_are_convex ... ok
+test spectral::stft::tests::a_bin_centred_cosine_has_the_documented_coefficient ... ok
+test spectral::stft::tests::non_finite_spectra_add_nothing ... ok
+test spectral::stft::tests::sizes_that_cannot_overlap_by_four_are_refused ... ok
+test spectral::stft::tests::window_is_periodic_sqrt_hann_and_its_square_sums_to_two ... ok
+test spectral::telemetry::tests::bands_cover_30_hz_to_nyquist_in_order_for_every_rate ... ok
+test spectral::telemetry::tests::full_scale_calibration ... ok
+test spectral::telemetry::tests::pooling_takes_maxima_links_channels_and_averages_the_mask ... ok
+test spectral::tests::i_pow_is_exact_for_negative_and_large_exponents ... ok
+test spectral::tests::sizes_are_the_contract ... ok
+test spectral::tests::taper_and_smoothstep_edges ... ok
+test spectral::transient::tests::blend_is_convex_and_exact_at_its_ends ... ok
+test spectral::transient::tests::envelope_attacks_in_one_hop_and_decays_with_45_ms ... ok
+test spectral::transient::tests::flux_is_one_out_of_silence_zero_when_steady_and_bounded ... ok
+test spectral::warp::tests::bend_is_monotonic_for_every_shape ... ok
+test spectral::warp::tests::identity_and_band_tests ... ok
+test spectral::warp::tests::maps_match_their_formulas ... ok
+test spectral::warp::tests::mode_change_fades_out_two_frames_switches_and_fades_in_two ... ok
+test spectral::warp::tests::rapid_changes_honour_the_latest_request ... ok
+test state::tests::floats_round_trip_exactly ... ok
+test state::tests::presets_round_trip_and_enforce_their_limits ... ok
+test state::tests::strict_validation_rejects_every_kind_of_bad_document ... ok
+test state::tests::the_default_state_is_the_golden_document ... ok
+
+test result: ok. 78 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+     Running tests/mut01_stft.rs (target/debug/deps/mut01_stft-e2f6bd64a9cb7be9)
+
+running 10 tests
+test dc_nyquist_chirp_and_silence ... MUT-01 dc: max error 2.110e-16
+MUT-01 nyquist: max error 1.996e-16
+MUT-01 chirp: max error 1.541e-16
+MUT-01 off-bin tone: max error 1.446e-16
+ok
+test impulses_come_out_exactly_n_frames_later_from_the_first_sample_on ... ok
+test neutral_reconstruction_nulls_at_every_rate_mono_and_stereo ... MUT-01 neutral null (input in [-0.5, 0.5], bound 2e-6):
+     32000 Hz: max 1.303e-16, rms 1.032e-17 (input rms 0.256, -11.8 dBFS)
+     44100 Hz: max 1.908e-16, rms 9.796e-18 (input rms 0.257, -11.8 dBFS)
+     48000 Hz: max 1.251e-16, rms 9.533e-18 (input rms 0.256, -11.8 dBFS)
+     88200 Hz: max 1.499e-16, rms 9.581e-18 (input rms 0.254, -11.9 dBFS)
+     96000 Hz: max 1.490e-16, rms 9.657e-18 (input rms 0.256, -11.8 dBFS)
+    176400 Hz: max 1.528e-16, rms 1.040e-17 (input rms 0.256, -11.8 dBFS)
+    192000 Hz: max 1.175e-16, rms 9.806e-18 (input rms 0.254, -11.9 dBFS)
+ok
+test prepare_refuses_unsupported_rates_and_layouts ... ok
+test production_analysis_frames_match_the_direct_dft ... ok
+test separate_buffers_in_place_and_any_block_size_give_the_same_bits ... ok
+test the_neutral_wet_path_is_the_transform_not_a_dry_shortcut ... ok
+test the_reference_model_itself_reconstructs ... ok
+test the_squared_window_overlaps_to_exactly_two ... MUT-01 window: max |sum w^2 - 2| = 8.882e-16
+ok
+test the_tail_drains_to_exact_zero_and_reset_restarts_the_timeline ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/mut02_remap.rs (target/debug/deps/mut02_remap-a86e735144740a74)
+
+running 11 tests
+test a_mode_change_fades_out_switches_and_fades_in ... ok
+test below_the_peak_floor_only_the_identity_branch_plays ... ok
+test broad_noise_stays_finite_and_never_grows_the_frame_norm ... MUT-02 broad noise: largest B(out) / B(in) over all frames = 0.4555
+ok
+test content_mapped_out_of_the_band_disappears_instead_of_folding ... ok
+test during_a_mode_change_the_unwarped_part_keeps_playing ... ok
+test lobe_placement_evidence_for_adr_0003 ... MUT-02 lobe placement, Bend exponent 2 around 1 kHz (amplitude re input):
+   1009.3 Hz ->  1018.7 Hz (slope 2.0): peak-bin rule 0.863, instantaneous rule 0.856
+   1500.0 Hz ->  2250.0 Hz (slope 3.0): peak-bin rule 1.000, instantaneous rule 1.000
+   2011.7 Hz ->  4046.9 Hz (slope 4.0): peak-bin rule 0.776, instantaneous rule 0.924
+   2500.7 Hz ->  6253.5 Hz (slope 5.0): peak-bin rule 0.400, instantaneous rule 0.943
+   3002.9 Hz ->  9017.4 Hz (slope 6.0): peak-bin rule 0.776, instantaneous rule 0.859
+  worst case: peak-bin rule 0.400 (-8.0 dB), instantaneous rule 0.856 (-1.4 dB)
+ok
+test mono_equals_stereo_left_and_identical_channels_stay_identical ... ok
+test rapid_toggles_follow_the_latest_request_without_faults ... ok
+test replication_makes_three_components_at_the_interval ... MUT-02 replication (R = 0.8): error Hz and amplitude re input of main / up / down:
+   44100 Hz,  1009.30 Hz,   12 st: main -0.000/0.200  up -0.000/0.376  down -0.000/0.341  other -46.8 dB
+   44100 Hz,   925.93 Hz,   12 st: main +0.000/0.200  up -0.000/0.400  down -0.000/0.340  other -53.1 dB
+   44100 Hz,  2500.70 Hz,    7 st: main +0.000/0.200  up -0.000/0.375  down -0.000/0.344  other -44.5 dB
+   44100 Hz,   880.00 Hz,   19 st: main -0.000/0.200  up +0.000/0.342  down +0.000/0.360  other -45.2 dB
+   44100 Hz,  3000.00 Hz,    1 st: main -0.000/0.200  up +0.000/0.352  down +0.000/0.367  other -46.3 dB
+   48000 Hz,  1009.30 Hz,   12 st: main -0.000/0.200  up -0.000/0.388  down +0.000/0.340  other -46.4 dB
+   48000 Hz,  1007.81 Hz,   12 st: main -0.000/0.200  up +0.000/0.400  down +0.000/0.340  other -53.1 dB
+   48000 Hz,  2500.70 Hz,    7 st: main +0.000/0.200  up +0.000/0.369  down +0.000/0.340  other -47.1 dB
+   48000 Hz,   880.00 Hz,   19 st: main +0.000/0.200  up +0.000/0.393  down -0.000/0.397  other -60.4 dB
+   48000 Hz,  3000.00 Hz,    1 st: main -0.000/0.200  up +0.000/0.343  down +0.000/0.366  other -44.6 dB
+   96000 Hz,  1009.30 Hz,   12 st: main -0.000/0.200  up -0.000/0.340  down +0.000/0.359  other -45.1 dB
+   96000 Hz,  2015.62 Hz,   12 st: main -0.000/0.200  up -0.000/0.400  down +0.000/0.340  other -53.1 dB
+   96000 Hz,  2500.70 Hz,    7 st: main -0.000/0.200  up -0.000/0.342  down +0.000/0.356  other -46.6 dB
+   96000 Hz,   880.00 Hz,   19 st: main -0.000/0.200  up +0.000/0.340  down +0.000/0.340  other -46.5 dB
+   96000 Hz,  3000.00 Hz,    1 st: main -168.377/0.342  up -0.000/0.365  down -0.000/0.342  other -49.8 dB
+ok
+test steady_tones_land_where_the_maps_say ... MUT-02 steady-tone mapping (error Hz / amplitude re input / worst spur dB re component):
+   44100 Hz,   925.93 Hz: translate -0.000/0.921/-52.7 | mirror -0.000/0.863/-53.7 | bend -0.000/0.865/-52.7
+   44100 Hz,  1009.30 Hz: translate -0.000/0.921/-52.8 | mirror -0.000/0.863/-53.4 | bend -0.000/0.917/-52.6
+   44100 Hz,   936.69 Hz: translate +0.000/0.921/-52.7 | mirror -0.000/0.863/-53.7 | bend -0.000/0.924/-52.8
+   44100 Hz,  2500.70 Hz: translate -0.000/0.921/-52.5 | mirror -0.000/0.863/-54.3 | bend -0.000/0.860/-54.1
+   44100 Hz,   437.00 Hz: translate -0.000/0.921/-52.0 | mirror +0.000/0.863/-49.4 | bend -0.000/0.948/-55.6
+   44100 Hz,  5003.10 Hz: translate +0.000/0.921/-54.1 | mirror -0.000/0.863/-51.3 | bend +0.000/0.874/-49.4
+   48000 Hz,  1007.81 Hz: translate -0.000/1.000/-84.8 | mirror +0.000/1.000/-84.8 | bend +0.000/0.934/-53.5
+   48000 Hz,  1009.30 Hz: translate -0.000/1.000/-85.5 | mirror -0.000/1.000/-85.5 | bend +0.000/0.923/-56.3
+   48000 Hz,  1019.53 Hz: translate -0.000/1.000/-172.8 | mirror +0.000/1.000/-174.4 | bend +0.000/0.865/-52.8
+   48000 Hz,  2500.70 Hz: translate -0.000/1.000/-100.8 | mirror +0.000/1.000/-100.8 | bend +0.000/0.885/-52.6
+   48000 Hz,   437.00 Hz: translate +0.000/1.000/-86.0 | mirror -0.000/1.000/-86.0 | bend -0.000/0.854/-49.6
+   48000 Hz,  5003.10 Hz: translate +0.000/1.000/-102.8 | mirror -0.000/1.000/-102.8 | bend -0.000/0.855/-55.4
+   96000 Hz,  2015.62 Hz: translate -0.000/1.000/-84.8 | mirror +0.000/1.000/-84.8 | bend +0.000/0.849/-52.3
+   96000 Hz,  1009.30 Hz: translate +0.000/1.000/-103.4 | mirror +0.000/1.000/-103.4 | bend +0.000/0.960/-60.5
+   96000 Hz,  2039.06 Hz: translate -0.000/1.000/-172.9 | mirror +0.000/1.000/-174.4 | bend -0.000/0.967/-60.8
+   96000 Hz,  2500.70 Hz: translate +0.000/1.000/-104.6 | mirror +0.000/1.000/-104.6 | bend -0.000/0.862/-49.2
+   96000 Hz,   437.00 Hz: translate -0.000/1.000/-77.1 | mirror -0.000/1.000/-77.0 | bend +0.000/0.878/-54.2
+   96000 Hz,  5003.10 Hz: translate -0.000/1.000/-107.9 | mirror +0.000/1.000/-80.4 | bend +0.000/0.908/-52.2
+ok
+test zero_replication_adds_no_branches_and_warp_stays_exact_at_zero_shape ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+
+     Running tests/mut03_operators.rs (target/debug/deps/mut03_operators-6563c1a0c10fd018)
+
+running 13 tests
+test a_seed_change_glides_instead_of_jumping ... MUT-03 seed glide: largest per-frame mask step 0.292 (one-pole step 0.299)
+ok
+test diffusion_matches_the_literal_scatter_and_spreads_an_isolated_tone ... MUT-03 diffusion: neighbouring band (+2.5..+7.5 bins) -284.5 dB -> -20.6 dB re tone
+ok
+test each_operator_alone_keeps_its_own_tight_bound ... ok
+test erosion_follows_the_seeded_mask_and_evolves_with_the_clock ... MUT-03 erosion: E = 1, density 0.5 keeps -3.4 dB of noise
+ok
+test feedback_matches_the_recurrence_and_its_closed_form ... ok
+test nothing_comes_out_of_silence_for_any_patch ... ok
+test phase_mutation_rotates_without_changing_any_magnitude ... ok
+test subnormal_input_and_reset ... ok
+test the_frame_norm_never_exceeds_the_bound_under_random_controls ... MUT-03 norm bound: largest B(Y_j) / max(B(C_j), B(Y_(j-1))) over all frames = 0.929749
+ok
+test the_memory_is_cleared_after_exactly_512_silent_frames ... ok
+test the_stack_composes_in_the_documented_order ... ok
+test the_tail_is_real_finite_and_within_the_reported_bound ... MUT-03 tail (1 ch): last non-zero output 265288 frames after the last input sample; reported bound 268288
+MUT-03 tail (2 ch): last non-zero output 265288 frames after the last input sample; reported bound 268288
+ok
+test zero_feedback_leaves_nothing_behind ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.95s
+
+     Running tests/mut04_gain_transients.rs (target/debug/deps/mut04_gain_transients-6158ee1d4e26c50a)
+
+running 9 tests
+test full_bypass_is_bit_exact_and_keeps_the_latency ... ok
+test legal_headroom_passes_dry_and_invalid_input_is_sanitized_and_counted ... ok
+test neutral_dry_wet_and_any_mix_null_against_the_delayed_input ... MUT-04 neutral mix null (max error, rms out / rms in):
+  mix 0.00: 0.000e0, +0.000000 dB
+  mix 0.25: 2.975e-17, +0.000000 dB
+  mix 0.50: 5.950e-17, +0.000000 dB
+  mix 0.75: 8.925e-17, +0.000000 dB
+  mix 1.00: 1.190e-16, +0.000000 dB
+ok
+test protect_restores_attacks_measurably_and_leaves_steady_tones_alone ... MUT-04 attack correlation dry vs aligned wet, first 8 ms after each onset (patch: Phase 1, Diffusion 0.8 / 10 bins):
+   drums: Protect 0 -> 0.318, 0.5 -> 0.963, 1 -> 0.999
+  clicks: Protect 0 -> -0.067, 0.5 -> 0.988, 1 -> 1.000
+  steady 880 Hz tone: rms difference Protect 0 vs 1 after 1 s = -300.0 dB re tone; blend at the end 0.00e0
+ok
+test rapid_bypass_toggles_retarget_from_where_they_are ... ok
+test the_bypass_ramp_is_linear_five_milliseconds_and_exact_at_both_ends ... ok
+test the_detector_is_linked_and_zero_protect_leaks_nothing ... ok
+test the_wet_signal_never_exceeds_the_ceiling_and_the_counters_are_real ... ok
+test wet_gain_acts_on_the_wet_signal_only ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/mut05_timeline.rs (target/debug/deps/mut05_timeline-d27ed20736531244)
+
+running 10 tests
+test a_mix_event_starts_its_glide_at_exactly_its_sample ... ok
+test a_zero_frame_flush_moves_targets_without_moving_time ... ok
+test any_block_partition_of_the_same_stream_gives_the_same_bits ... ok
+test at_rest_waits_for_the_mode_fade_the_seed_glide_and_the_smoothers ... ok
+test malformed_and_oversized_event_sets_are_rejected_as_a_whole ... ok
+test rapid_mode_and_seed_automation_is_deterministic_and_bounded ... ok
+test returning_every_control_to_neutral_returns_to_the_exact_neutral_path ... ok
+test same_sample_events_apply_in_delivered_order ... ok
+test spectral_controls_are_read_when_a_frame_completes ... ok
+test the_end_boundary_offset_is_the_first_sample_of_the_next_block ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+     Running tests/mut06_realtime.rs (target/debug/deps/mut06_realtime-9a4a21b31f6abc49)
+
+running 5 tests
+test edits_restores_queries_and_telemetry_stay_coherent_under_real_concurrency ... MUT-06 concurrency: 40 blocks, 40/400 restores taken (the rest superseded), 2224 stale edits dropped, 13 telemetry frames read, 0 dropped
+ok
+test memory_is_fixed_and_does_not_depend_on_the_block_size ... MUT-06 engine memory: 504926 bytes (stereo, FFT plans excluded)
+ok
+test processing_never_allocates_or_frees ... ok
+test the_guard_itself_counts ... ok
+test the_transports_do_not_allocate_on_the_audio_side ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/mut07_state.rs (target/debug/deps/mut07_state-e255982098598022)
+
+running 7 tests
+test a_rejected_document_changes_nothing_in_a_running_engine ... ok
+test a_restore_supersedes_older_edits_and_later_automation_wins ... ok
+test documents_are_portable_and_every_factory_preset_round_trips ... ok
+test golden_identities ... ok
+test instances_are_isolated ... ok
+test loading_on_a_running_engine_keeps_the_history_and_applies_one_coherent_set ... ok
+test reset_clears_every_history_and_keeps_the_patch ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/mut12_resilience.rs (target/debug/deps/mut12_resilience-a765784be17056b4)
+
+running 5 tests
+test engines_can_be_created_and_destroyed_repeatedly ... ok
+test every_factory_preset_survives_every_stimulus_without_faults ... ok
+test randomized_abuse_stays_finite_bounded_and_fault_free ... ok
+test the_same_scenario_replays_bit_for_bit ... ok
+test wet_only_output_never_passes_the_ceiling_under_abuse ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.08s
+
+   Doc-tests mut_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

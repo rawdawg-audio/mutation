@@ -1,0 +1,1 @@
+all 20 test targets ran and passed with none ignored (300 tests in them), every mandatory acceptance target among them; a display was required and no test reported NOT RUN

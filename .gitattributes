@@ -1,0 +1,7 @@
+# Text files are checked out with LF on every OS, so formatting checks and the files copied
+# into packages (LICENSE, notices) are the same on Windows and Linux.
+* text=auto eol=lf
+
+# Images and audio are never converted.
+*.png binary
+*.wav binary

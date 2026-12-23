@@ -1,0 +1,7 @@
+    Finished `release` profile [optimized] target(s) in 0.14s
+     Running `target/release/xtask render --preset 'Shattered Glass' --input chord --seconds 12 --out artifacts/glass.wav`
+wrote artifacts/glass.wav (2 channel(s), 576000 frames, 12.000 s at 48000 Hz, 32-bit float, not normalized)
+  patch:  factory preset `Shattered Glass`
+  input:  built-in stimulus `chord` (seed 2026): A minor ninth chord of decaying harmonic tones, re-struck every 3 s, slightly different left and right; 576000 frames, RMS 0.061337 (-24.25 dBFS), peak 0.412506 (-7.69 dBFS)
+  output: RMS 0.044790 (-26.98 dBFS), peak 0.407656 (-7.79 dBFS); latency 2048 frames (not removed: the output starts 2048 frames late); tail appended: 0 frames
+  counters: 0 wet samples changed by the ceiling (protection), 0 invalid input samples, 0 DSP faults, 0 rejected event sets, 0 ignored events; 0 timed events applied

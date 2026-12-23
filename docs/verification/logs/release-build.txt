@@ -1,0 +1,6 @@
+   Compiling mutation-core v0.1.0 (<repo>/crates/core)
+   Compiling mutation-editor v0.1.0 (<repo>/crates/editor)
+   Compiling mutation-vst3 v0.1.0 (<repo>/crates/vst3)
+   Compiling mutation-clap v0.1.0 (<repo>/crates/clap)
+   Compiling xtask v0.1.0 (<repo>/xtask)
+    Finished `release` profile [optimized] target(s) in 12.64s

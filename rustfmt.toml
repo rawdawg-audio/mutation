@@ -1,0 +1,3 @@
+# Wide enough that measurement-heavy test code stays readable.
+max_width = 140
+use_small_heuristics = "Max"

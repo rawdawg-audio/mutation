@@ -1,0 +1,54 @@
+# Dependabot version updates. Security updates are enabled separately in the repository's
+# Settings → Code security ("Dependabot security updates"). Every update goes through CI.
+# Dependencies are pinned exactly in Cargo.toml (ADR 0001), so each update is a visible change
+# of a pin; run `cargo deny check licenses sources` and regenerate THIRD-PARTY-NOTICES.md
+# (`cargo about generate about.hbs -o THIRD-PARTY-NOTICES.md`) when a pull request adds or
+# replaces a crate.
+version: 2
+updates:
+  # Rust dependencies (Cargo.toml + Cargo.lock)
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(rust)"
+    groups:
+      rust-minor-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # The editor stack moves together and changes APIs every minor release: egui,
+      # egui-baseview, baseview and egui_kittest are updated deliberately in one change, with
+      # the editor tests and the embedding tests on both systems.
+      - dependency-name: "egui"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "egui-baseview"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "baseview"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "egui_kittest"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # The plugin ABI bindings define what hosts see; update them deliberately, with the ABI
+      # tests and the validators.
+      - dependency-name: "clack-plugin"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "clack-extensions"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "clack-host"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "vst3"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+
+  # GitHub Actions used in .github/workflows/ (pinned to commit SHAs)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "deps(ci)"
+    groups:
+      actions:
+        patterns: ["*"]

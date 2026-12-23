@@ -1,0 +1,70 @@
+fft-normalization: KILLED [4 s] production_analysis_frames_match_the_direct_dft
+synthesis-normalization: KILLED [3 s] neutral_reconstruction_nulls_at_every_rate_mono_and_stereo
+window-not-periodic: KILLED [4 s] production_analysis_frames_match_the_direct_dft
+window-not-periodic-unit: KILLED [4 s] spectral::stft::tests::window_is_periodic_sqrt_hann_and_its_square_sums_to_two
+window-not-square-root: KILLED [4 s] neutral_reconstruction_nulls_at_every_rate_mono_and_stereo
+latency-one-hop-short: KILLED [4 s] impulses_come_out_exactly_n_frames_later_from_the_first_sample_on
+analysis-frame-start: KILLED [4 s] production_analysis_frames_match_the_direct_dft
+phase-wrap-removed: KILLED [3 s] steady_tones_land_where_the_maps_say
+route-dropped: KILLED [3 s] replication_makes_three_components_at_the_interval
+out-of-band-folded: KILLED [3 s] content_mapped_out_of_the_band_disappears_instead_of_folding
+replica-ratio: KILLED [3 s] replication_makes_three_components_at_the_interval
+translate-direction: KILLED [4 s] steady_tones_land_where_the_maps_say
+mirror-map: KILLED [4 s] steady_tones_land_where_the_maps_say
+diffusion-weight-above-one: KILLED [1 s] diffusion_matches_the_literal_scatter_and_spreads_an_isolated_tone
+diffusion-weight-norm: KILLED [1 s] each_operator_alone_keeps_its_own_tight_bound
+diffusion-rotation-missing: KILLED [2 s] diffusion_matches_the_literal_scatter_and_spreads_an_isolated_tone
+erosion-leaks-at-zero: KILLED [3 s] neutral_reconstruction_nulls_at_every_rate_mono_and_stereo
+erosion-gain-above-one: KILLED [4 s] erosion_follows_the_seeded_mask_and_evolves_with_the_clock
+phase-rotor-not-unit: KILLED [4 s] phase_mutation_rotates_without_changing_any_magnitude
+feedback-cap-removed: KILLED [2 s] spectral::feedback::tests::recurrence_matches_its_closed_form_and_is_capped
+feedback-range-above-cap: KILLED [3 s] golden_identities
+feedback-not-convex: KILLED [2 s] feedback_matches_the_recurrence_and_its_closed_form
+feedback-bound-broken: KILLED [1 s] each_operator_alone_keeps_its_own_tight_bound
+drift-rotation-missing: KILLED [4 s] feedback_matches_the_recurrence_and_its_closed_form
+silence-clear-removed: KILLED [2 s] the_memory_is_cleared_after_exactly_512_silent_frames
+silence-clear-early: KILLED [2 s] the_memory_is_cleared_after_exactly_512_silent_frames
+quiet-reported-early: KILLED [3 s] randomized_abuse_stays_finite_bounded_and_fault_free
+transient-blend-ignored: KILLED [2 s] protect_restores_attacks_measurably_and_leaves_steady_tones_alone
+dry-delay-off-by-one: KILLED [2 s] full_bypass_is_bit_exact_and_keeps_the_latency
+mix-not-complementary: KILLED [3 s] neutral_dry_wet_and_any_mix_null_against_the_delayed_input
+bypass-ramp-instant: KILLED [2 s] the_bypass_ramp_is_linear_five_milliseconds_and_exact_at_both_ends
+input-sanitize-removed: KILLED [1 s] legal_headroom_passes_dry_and_invalid_input_is_sanitized_and_counted
+ceiling-removed: KILLED [1 s] the_wet_signal_never_exceeds_the_ceiling_and_the_counters_are_real
+event-moved-to-block-start: KILLED [1 s] a_mix_event_starts_its_glide_at_exactly_its_sample
+end-boundary-event-dropped: KILLED [1 s] the_end_boundary_offset_is_the_first_sample_of_the_next_block
+malformed-events-admitted: KILLED [1 s] malformed_and_oversized_event_sets_are_rejected_as_a_whole
+unordered-events-accepted: KILLED [1 s] events::tests::admission_rules
+snap-to-target-removed: KILLED [1 s] returning_every_control_to_neutral_returns_to_the_exact_neutral_path
+allocation-guard-disabled: KILLED [1 s] the_guard_itself_counts
+state-unknown-key-accepted: KILLED [3 s] a_rejected_document_changes_nothing_in_a_running_engine
+state-range-not-checked: KILLED [3 s] a_rejected_document_changes_nothing_in_a_running_engine
+state-duplicate-key-accepted: KILLED [3 s] a_rejected_document_changes_nothing_in_a_running_engine
+state-size-not-checked: KILLED [2 s] state::tests::strict_validation_rejects_every_kind_of_bad_document
+clap-latency-zero: KILLED [3 s] ports_configurations_latency_tail_and_parameters_match_the_schema
+vst3-latency-zero: KILLED [2 s] latency_is_the_fft_size_always_and_the_tail_is_the_finite_bound
+clap-tail-infinite: KILLED [4 s] ports_configurations_latency_tail_and_parameters_match_the_schema
+vst3-silence-flags-early: KILLED [4 s] silence_flags_follow_the_tail_and_never_cover_sound
+abi-parity-gate: KILLED [1 s] abi::tests::the_comparison_catches_a_single_bit_and_silence
+abi-silence-accepted: KILLED [1 s] abi::tests::the_comparison_catches_a_single_bit_and_silence
+package-checksum-not-compared: KILLED [1 s] package::tests::verification_fails_closed_on_any_deviation
+package-extra-file-accepted: KILLED [1 s] package::tests::verification_fails_closed_on_any_deviation
+install-overwrites: KILLED [1 s] package::tests::install_goes_only_where_told_verifies_first_and_never_overwrites_silently
+ci-other-commit-accepted: KILLED [0 s] test_a_green_run_for_another_commit_is_stale, test_command_line
+ci-pull-request-run-accepted: KILLED [0 s] test_only_a_run_on_a_push_counts
+ci-unfinished-run-accepted: KILLED [0 s] test_failed_cancelled_and_unfinished_runs_fail
+ci-failed-run-accepted: KILLED [0 s] test_failed_cancelled_and_unfinished_runs_fail, test_only_a_run_on_a_push_counts
+lock-checksum-not-compared: KILLED [0 s] test_external_changes_are_refused
+lock-added-package-accepted: KILLED [0 s] test_external_changes_are_refused
+dispatch-publishes-by-default: KILLED [0 s] test_a_dispatch_is_a_dry_run_unless_told_otherwise
+workflow-dry-run-off-by-default: KILLED [0 s] test_a_manual_release_run_is_a_dry_run_by_default
+workflow-publish-on-dry-run: KILLED [0 s] test_permissions_are_read_only_except_for_publishing
+workflow-test-subset: KILLED [0 s] test_ci_runs_the_full_gate_on_both_systems_without_a_hard_coded_version
+workflow-action-by-tag: KILLED [0 s] test_every_action_is_pinned_to_a_commit
+inventory-ignored-tests-accepted: KILLED [0 s] test_a_complete_log_passes_and_gaps_fail, test_the_command_line_reads_the_requirement_from_the_environment
+inventory-mandatory-not-required: KILLED [0 s] test_every_mandatory_acceptance_target_must_exist
+inventory-not-run-accepted: KILLED [0 s] test_a_test_that_says_not_run_fails_the_run_when_a_display_is_required, test_the_command_line_reads_the_requirement_from_the_environment
+pins-loose-requirement-accepted: KILLED [0 s] test_every_loose_requirement_is_refused, test_input_that_is_not_metadata_is_an_error_not_a_pass
+pins-git-source-accepted: KILLED [0 s] test_git_other_registries_and_outside_paths_are_refused
+68/68 killed; restored: all 23 mutated files are byte-identical to what they were before the check
+exit 0

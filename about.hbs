@@ -1,0 +1,27 @@
+# Third-party notices
+
+Mutation is distributed under the GNU Affero General Public License v3 (see `LICENSE`).
+Its plugin binaries contain the following third-party software.
+
+## Overview
+
+{{#each overview}}
+* {{name}} ({{count}} crates)
+{{/each}}
+
+## Licences
+
+{{#each licenses}}
+### {{name}}
+
+Used by:
+
+{{#each used_by}}
+* {{crate.name}} {{crate.version}}{{#if crate.repository}} — {{crate.repository}}{{/if}}
+{{/each}}
+
+```text
+{{text}}
+```
+
+{{/each}}

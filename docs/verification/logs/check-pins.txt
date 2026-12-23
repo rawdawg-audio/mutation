@@ -1,0 +1,1 @@
+pinning policy holds: 32 requirements of 5 workspace packages, 263 packages resolved, all from crates.io; toolchain pinned to one release; 2 workflow(s) with every action pinned to a commit

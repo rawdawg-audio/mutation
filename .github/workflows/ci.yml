@@ -1,0 +1,229 @@
+name: CI
+
+# Pushes to main and every pull request. Branch pushes are not listed: a pull request branch
+# would otherwise be checked twice.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a newer push to the same branch supersedes a running check
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  # The scripts name UTF-8 wherever they read or write text; this covers what they print. On a
+  # Windows runner Python otherwise uses the ANSI code page, and a script that leaves an
+  # encoding to the locale dies there on the first non-ASCII character of a source file.
+  PYTHONUTF8: "1"
+
+# Actions are pinned to release commits (each checked with `git ls-remote <repo> refs/tags/<tag>`):
+#   actions/checkout v7.0.1, actions/upload-artifact v7.0.2. Dependabot proposes updates.
+#
+# Package paths are derived from the workspace version in Cargo.toml (the "Workspace version"
+# step), never written out: a version bump must not need a workflow edit.
+#
+# Ubuntu and Windows run the same gate side by side; neither is a later port of the other.
+# Every job of this workflow must be green for a commit to be releasable (release.yml checks
+# the conclusion of the whole run).
+
+jobs:
+  linux:
+    name: Ubuntu x86_64
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config xvfb libx11-dev libx11-xcb-dev libxcb1-dev libxcursor-dev libgl1-mesa-dev libegl1-mesa-dev libgl1-mesa-dri
+      - name: Toolchain
+        run: rustup show
+      - name: Workspace version
+        run: |
+          version="$(sed -n '/^\[workspace.package\]/,/^\[/{s/^version = "\(.*\)"$/\1/p}' Cargo.toml | head -1)"
+          test -n "$version" || { echo "::error::no workspace version in Cargo.toml"; exit 1; }
+          echo "PACKAGE=mutation-${version}-linux-x86_64" >> "$GITHUB_ENV"
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # The whole suite, with a real X server for the editor embedding tests. With
+      # MUT_REQUIRE_DISPLAY a missing display is a failure, not a skip.
+      - name: Test (with an X display for the editor embedding tests)
+        run: |
+          set -o pipefail
+          xvfb-run -a cargo test --workspace --locked --no-fail-fast 2>&1 | tee test.log
+        env:
+          MUT_REQUIRE_DISPLAY: "1"
+      - name: Every test target ran
+        run: python3 scripts/check_test_inventory.py test.log
+        env:
+          MUT_REQUIRE_DISPLAY: "1"
+      # On X11 the editor draws on a thread of its own. Whether closing it races
+      # with the host's thread depends on scheduling: with one core the woken
+      # thread usually runs first, the order in which a sibling's editor once
+      # delivered a gesture end from the wrong thread. The embedding tests run
+      # again that way. They are bounded: the test host's message pump gives up
+      # after a fixed number of rounds and each test runs under a watchdog.
+      - name: Editor embedding tests on one CPU core (teardown races)
+        run: xvfb-run -a taskset -c 0 cargo test --locked -p mutation-clap -p mutation-vst3 --test mut09_clap_gui --test mut10_vst3_gui
+        env:
+          MUT_REQUIRE_DISPLAY: "1"
+      - name: Release build
+        run: cargo build --workspace --release --locked
+      - name: Package
+        run: cargo xtask package
+      - name: Checksums verify
+        run: cd "dist/$PACKAGE" && sha256sum -c SHA256SUMS
+      # The package is copied out of the build tree first: what is loaded is what was packaged.
+      - name: ABI smoke test of the unpacked package
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/unpacked" && mkdir -p "$RUNNER_TEMP/unpacked"
+          tar -C dist -cf - "$PACKAGE" | tar -C "$RUNNER_TEMP/unpacked" -xf -
+          cargo xtask abi-smoke --package "$RUNNER_TEMP/unpacked/$PACKAGE" --expect-version "$VERSION"
+      - name: Release logic (negative cases, on the real package too)
+        run: python3 scripts/test_release_scripts.py --package
+      # Shared runners: the numbers are kept as an artifact and decide nothing.
+      - name: Benchmark (informational on shared runners)
+        run: cargo xtask bench --seconds 5 --package "dist/$PACKAGE" --out bench-linux-x86_64.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-linux-x86_64
+          path: dist/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-linux-x86_64
+          path: bench-linux-x86_64.md
+
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Toolchain
+        run: rustup show
+      - name: Workspace version
+        run: |
+          version="$(sed -n '/^\[workspace.package\]/,/^\[/{s/^version = "\(.*\)"$/\1/p}' Cargo.toml | head -1)"
+          test -n "$version" || { echo "::error::no workspace version in Cargo.toml"; exit 1; }
+          echo "PACKAGE=mutation-${version}-windows-x86_64" >> "$GITHUB_ENV"
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Build the tests
+        run: cargo test --workspace --locked --no-run
+      # The editor draws with OpenGL and GitHub's Windows runners have no GPU driver: without
+      # help the windowing library's OpenGL setup fails there and the editor (correctly)
+      # refuses to open. Mesa's software renderer is placed next to the test executables, the
+      # same role Xvfb + llvmpipe play in the Ubuntu job. The archive is pinned by version and
+      # SHA-256; it is used by the tests only and never packaged (the package step copies from
+      # target/release, and `xtask package` refuses a package with any extra file).
+      - name: Software OpenGL (Mesa llvmpipe) for the embedding tests
+        shell: pwsh
+        run: |
+          $url = "https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z"
+          $sha = "64e84cf13d67dd354640bf443ed0445e6a83afd06a5729f0750b3744d633b3f1"
+          $archive = Join-Path $env:RUNNER_TEMP "mesa.7z"
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          $actual = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $sha) { throw "Mesa archive checksum mismatch: $actual" }
+          $out = Join-Path $env:RUNNER_TEMP "mesa"
+          7z x $archive "-o$out" "x64\opengl32.dll" "x64\libgallium_wgl.dll" -y
+          if ($LASTEXITCODE -ne 0) { throw "extracting Mesa failed" }
+          Copy-Item (Join-Path $out "x64\opengl32.dll"), (Join-Path $out "x64\libgallium_wgl.dll") "target\debug\deps\"
+          Get-ChildItem "target\debug\deps\opengl32.dll", "target\debug\deps\libgallium_wgl.dll" | Format-Table Name, Length
+      # The whole suite in one run: no test name patterns, so a new test file cannot be left
+      # out. The Win32 embedding tests are part of it, including the stage with a host window
+      # smaller than the editor (the paint flood a sibling's editor once ran into).
+      - name: Test (including the Win32 editor embedding tests, on software OpenGL)
+        run: |
+          set -o pipefail
+          cargo test --workspace --locked --no-fail-fast 2>&1 | tee test.log
+        env:
+          MUT_REQUIRE_DISPLAY: "1"
+          GALLIUM_DRIVER: llvmpipe
+      - name: Every test target ran
+        run: python scripts/check_test_inventory.py test.log
+        env:
+          MUT_REQUIRE_DISPLAY: "1"
+      - name: Release build
+        run: cargo build --workspace --release --locked
+      - name: Package
+        run: cargo xtask package
+      - name: Checksums verify
+        run: cd "dist/$PACKAGE" && sha256sum -c SHA256SUMS
+      # The package is copied out of the build tree first: what is loaded is what was packaged.
+      - name: ABI smoke test of the unpacked package
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/unpacked" && mkdir -p "$RUNNER_TEMP/unpacked"
+          tar -C dist -cf - "$PACKAGE" | tar -C "$RUNNER_TEMP/unpacked" -xf -
+          cargo xtask abi-smoke --package "$RUNNER_TEMP/unpacked/$PACKAGE" --expect-version "$VERSION"
+      - name: Release logic (negative cases, on the real package too)
+        run: python scripts/test_release_scripts.py --package
+      # Shared runners: the numbers are kept as an artifact and decide nothing.
+      - name: Benchmark (informational on shared runners)
+        run: cargo xtask bench --seconds 5 --package "dist/$PACKAGE" --out bench-windows-x86_64.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutation-windows-x86_64
+          path: dist/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-windows-x86_64
+          path: bench-windows-x86_64.md
+
+  # Licence and source policy of the dependency graph, freshness of the notices that ship in
+  # the packages, and the pins. The two tools are built from crates.io at pinned versions with
+  # their own lockfiles (`--locked`); nothing is downloaded as a binary.
+  audit:
+    name: Licence audit, notices and pins
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Toolchain
+        run: rustup show
+      # cargo-about builds its command only with its `cli` feature; without it `cargo install`
+      # succeeds with a warning and installs nothing. Both tools are run once here, so a
+      # missing one fails this step, not a later one.
+      - name: Install the audit tools (pinned)
+        run: |
+          set -euo pipefail
+          cargo install --locked cargo-deny@0.20.2
+          cargo install --locked --features cli cargo-about@0.9.2
+          cargo deny --version
+          cargo about --version
+      - name: Licences and sources
+        run: cargo deny check licenses sources
+      - name: Third-party notices are current
+        run: |
+          set -euo pipefail
+          cargo about generate about.hbs -o "$RUNNER_TEMP/notices.md"
+          # Compare without regard to line endings (some licence texts carry CRLF).
+          if ! diff <(tr -d '\r' < THIRD-PARTY-NOTICES.md) <(tr -d '\r' < "$RUNNER_TEMP/notices.md") > /dev/null; then
+            echo "::error::THIRD-PARTY-NOTICES.md is out of date. Regenerate it: cargo about generate about.hbs -o THIRD-PARTY-NOTICES.md"
+            diff <(tr -d '\r' < THIRD-PARTY-NOTICES.md) <(tr -d '\r' < "$RUNNER_TEMP/notices.md") | head -40 || true
+            exit 1
+          fi
+      # What cargo resolved, not the text of the manifests: crates.io only, every requirement
+      # `=x.y.z`; the toolchain is one exact release; every action is pinned to a commit.
+      - name: No Git dependencies, every pin exact
+        run: python3 scripts/check_pins.py

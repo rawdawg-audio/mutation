@@ -1,0 +1,118 @@
+    Finished `release` profile [optimized] target(s) in 2.61s
+     Running `target/release/xtask listen --out artifacts/listening --manifest docs/verification/listening-manifest.md`
+rendered Reference on chord
+rendered Reference on guitar
+rendered Reference on voice
+rendered Reference on drums
+rendered Reference on sine
+rendered Reference on impulses
+rendered Reference on noise
+rendered Broken Harmonics on chord
+rendered Broken Harmonics on guitar
+rendered Broken Harmonics on voice
+rendered Broken Harmonics on drums
+rendered Broken Harmonics on stack
+rendered Broken Harmonics on fractal
+rendered Frequency Drift on chord
+rendered Frequency Drift on guitar
+rendered Frequency Drift on voice
+rendered Frequency Drift on drums
+rendered Frequency Drift on sine
+rendered Frequency Drift on stack
+rendered Mirror World on chord
+rendered Mirror World on guitar
+rendered Mirror World on voice
+rendered Mirror World on drums
+rendered Mirror World on chirp
+rendered Mirror World on stack
+rendered Shattered Glass on chord
+rendered Shattered Glass on guitar
+rendered Shattered Glass on voice
+rendered Shattered Glass on drums
+rendered Shattered Glass on stack
+rendered Shattered Glass on attractor
+rendered Octave Swarm on chord
+rendered Octave Swarm on guitar
+rendered Octave Swarm on voice
+rendered Octave Swarm on drums
+rendered Octave Swarm on sine
+rendered Octave Swarm on fractal
+rendered Spectral Fog on chord
+rendered Spectral Fog on guitar
+rendered Spectral Fog on voice
+rendered Spectral Fog on drums
+rendered Spectral Fog on offbin
+rendered Spectral Fog on noise
+rendered Distant Particles on chord
+rendered Distant Particles on guitar
+rendered Distant Particles on voice
+rendered Distant Particles on drums
+rendered Distant Particles on fractal
+rendered Distant Particles on attractor
+rendered Hollow Signal on chord
+rendered Hollow Signal on guitar
+rendered Hollow Signal on voice
+rendered Hollow Signal on drums
+rendered Hollow Signal on noise
+rendered Hollow Signal on chirp
+rendered Dissolving Voices on chord
+rendered Dissolving Voices on guitar
+rendered Dissolving Voices on voice
+rendered Dissolving Voices on drums
+rendered Dissolving Voices on fractal
+rendered Phase Fracture on chord
+rendered Phase Fracture on guitar
+rendered Phase Fracture on voice
+rendered Phase Fracture on drums
+rendered Phase Fracture on impulses
+rendered Metallic Whisper on chord
+rendered Metallic Whisper on guitar
+rendered Metallic Whisper on voice
+rendered Metallic Whisper on drums
+rendered Metallic Whisper on attractor
+rendered Recursive Decay on chord
+rendered Recursive Decay on guitar
+rendered Recursive Decay on voice
+rendered Recursive Decay on drums
+rendered Recursive Decay on impulses
+rendered Recursive Decay on attractor
+rendered Inward Spiral on chord
+rendered Inward Spiral on guitar
+rendered Inward Spiral on voice
+rendered Inward Spiral on drums
+rendered Inward Spiral on attractor
+rendered Inward Spiral on fractal
+rendered Entropic Trail on chord
+rendered Entropic Trail on guitar
+rendered Entropic Trail on voice
+rendered Entropic Trail on drums
+rendered Entropic Trail on noise
+rendered Entropic Trail on fractal
+rendered Alien Orchestra on chord
+rendered Alien Orchestra on guitar
+rendered Alien Orchestra on voice
+rendered Alien Orchestra on drums
+rendered Alien Orchestra on stack
+rendered Alien Orchestra on attractor
+rendered Alien Orchestra on fractal
+rendered Percussive Ruin on chord
+rendered Percussive Ruin on guitar
+rendered Percussive Ruin on voice
+rendered Percussive Ruin on drums
+rendered Percussive Ruin on impulses
+rendered Percussive Ruin on noise
+rendered Operator: Warp Bend on stack
+rendered Operator: Warp Translate on stack
+rendered Operator: Warp Mirror on chirp
+rendered Operator: Replication on sine
+rendered Operator: Diffusion on offbin
+rendered Operator: Erosion on noise
+rendered Operator: Phase Mutation on impulses
+rendered Operator: Feedback on impulses
+rendered Operator: Feedback with drift on sine
+rendered Operator: Protect off on drums
+rendered Operator: Protect full on drums
+rendered Automation: operator sweep on chord
+rendered Automation: erosion sweep on noise
+wrote docs/verification/listening-manifest.md
+rendered 251 files to artifacts/listening (114 cases on 12 stimuli); 0 flagged, 0 with a fault. These are measurements, not listening results.

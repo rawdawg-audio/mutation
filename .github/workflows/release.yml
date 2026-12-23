@@ -1,0 +1,282 @@
+# Build and publish a Mutation release: one archive per platform (Ubuntu x86_64 tar.gz,
+# Windows x64 zip), each holding the CLAP plugin, the VST3 bundle, the licence, the third-party
+# notices and install instructions, attached to a GitHub Release with SHA-256 checksums.
+#
+# - A release is cut manually via workflow_dispatch (choose a semver bump), or by pushing a
+#   vX.Y.Z (or vX.Y.Z-pre.N) tag. Nothing is published on a schedule or on a push to main.
+# - Only commits that passed CI are released: the version job refuses a commit whose newest
+#   `CI` run is missing, unfinished or not green (fmt, clippy, every test, release build,
+#   packaging, the ABI smoke test and the licence audit, on Ubuntu and Windows). A tag is
+#   resolved to the commit it points at; a green run for some other commit does not count.
+# - Git tags are the source of truth for release versions. A release never commits to main:
+#   the dispatch path computes the next version from the highest vX.Y.Z tag (or, with no tags
+#   yet, from the version in Cargo.toml: the first patch dispatch from 0.1.0 is 0.1.1; the
+#   owner can push the tag v0.1.0 on a green commit instead), builds the commit it was started
+#   on, and creates the tag only when the release is published, after both archives were built
+#   and tested: a failed build leaves no tag behind. On the tag-push path the tag exists
+#   before the workflow starts and stays if the build fails.
+# - The version is stamped from the tag into [workspace.package] in Cargo.toml in the runner's
+#   disposable checkout. Cargo.lock is refreshed for the workspace crates only, and the
+#   dependency graph before and after is compared (scripts/release/verify_lock.py): any
+#   change to an external package stops the build. So the version the plugins report to
+#   hosts, the package folder and the archive names all match the tag.
+# - Every archive is smoke-tested before publishing: it is unpacked again, it must hold
+#   exactly the payload with matching checksums, and both plugin binaries are loaded through
+#   their real entry points, must report the release version, must be audio effects with a
+#   latency of 2048 frames, and must process audio identically to the engine, bit for bit.
+# - "dry run" (workflow_dispatch only, and its default) does everything except publishing (and
+#   so creates no tag and no release): use it to check the workflow itself. Publishing from a
+#   dispatch needs the box unticked on purpose.
+# - Packages are unsigned. Signing and the legal publisher identity are owner decisions.
+#
+# The logic lives in scripts/release/ and is tested by scripts/test_release_scripts.py (CI).
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Semver bump over the latest vX.Y.Z release tag"
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+      dry_run:
+        description: "Dry run (the default): build and smoke-test the archives, but push no tag and publish nothing. Untick to publish."
+        type: boolean
+        default: true
+
+# Read-only by default. Only the publish job may write (it creates the release and its tag).
+permissions:
+  contents: read
+
+# One release at a time for the whole repository; a second run waits, it never interleaves.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # The scripts name UTF-8 wherever they read or write text; this covers what they print. On a
+  # Windows runner Python otherwise uses the ANSI code page, and a script that leaves an
+  # encoding to the locale dies there on the first non-ASCII character of a source file.
+  PYTHONUTF8: "1"
+
+# Actions are pinned to release commits (each checked with `git ls-remote <repo> refs/tags/<tag>`):
+#   actions/checkout v7.0.1, actions/upload-artifact v7.0.2, actions/download-artifact v8.0.2,
+#   softprops/action-gh-release v3.1.0.
+
+jobs:
+  version:
+    name: Resolve version
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read     # reads the CI runs of the commit being released
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      version: ${{ steps.resolve.outputs.version }}
+      prerelease: ${{ steps.resolve.outputs.prerelease }}
+      ref: ${{ steps.resolve.outputs.ref }}
+      sha: ${{ steps.resolve.outputs.sha }}
+      dry_run: ${{ steps.resolve.outputs.dry_run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch tags
+        run: git fetch --tags --force origin
+
+      - name: Resolve release version
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_BUMP: ${{ github.event.inputs.bump }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: bash scripts/release/resolve_version.sh
+
+      # The commit the tag (or the dispatch) resolves to, not merely "some green branch".
+      - name: Require a green CI run for exactly this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          set -euo pipefail
+          gh run list --repo "${{ github.repository }}" --workflow ci.yml --commit "$SHA" --limit 50 \
+            --json databaseId,headSha,status,conclusion,createdAt,event > runs.json
+          python3 scripts/release/check_ci.py --sha "$SHA" < runs.json
+
+  build:
+    name: ${{ matrix.name }}
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - name: Ubuntu x86_64 archive
+            os: ubuntu-22.04
+            platform: linux
+            artifact: release-linux
+          - name: Windows x64 archive
+            os: windows-2022
+            platform: windows
+            artifact: release-windows
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - name: Checkout the release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.version.outputs.ref }}
+          # This job only builds; it never pushes. Do not leave a token in git.
+          persist-credentials: false
+
+      - name: The checkout is the resolved commit
+        env:
+          WANT: ${{ needs.version.outputs.sha }}
+        run: |
+          set -euo pipefail
+          got="$(git rev-parse HEAD)"
+          if [ "$got" != "$WANT" ]; then echo "::error::checked out $got, expected $WANT"; exit 1; fi
+
+      - name: Install Ubuntu build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libx11-dev libx11-xcb-dev libxcb1-dev libxcursor-dev libgl1-mesa-dev libegl1-mesa-dev
+
+      - name: Install pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      # Fails closed: if the substitution does not land, or the lockfile changes beyond the
+      # workspace crates' versions, the build stops.
+      - name: Stamp version
+        run: bash scripts/release/stamp_version.sh "$VERSION"
+
+      - name: Package
+        run: cargo xtask package
+
+      # What a user downloads is what gets tested: archive, unpack again, verify, load, play.
+      - name: Archive and smoke test the archive
+        run: bash scripts/release/archive.sh "$VERSION" "${{ matrix.platform }}"
+
+      - name: Upload archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            target/release-archives/*.tar.gz
+            target/release-archives/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish release
+    needs: [version, build]
+    if: needs.version.outputs.dry_run != 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    permissions:
+      contents: write   # creates the GitHub Release and, on the dispatch path, its tag
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      TAG: ${{ needs.version.outputs.tag }}
+      SHA: ${{ needs.version.outputs.sha }}
+    steps:
+      - name: Checkout (for the release scripts)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+          persist-credentials: false
+
+      - name: Download archives
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+
+      - name: Both archives are present
+        run: |
+          set -euo pipefail
+          for f in "dist/mutation-${VERSION}-linux-x86_64.tar.gz" "dist/mutation-${VERSION}-windows-x86_64.zip"; do
+            test -s "$f" || { echo "::error::$f is missing"; ls -la dist; exit 1; }
+          done
+          test "$(find dist -maxdepth 1 -type f | wc -l)" -eq 2 || { echo "::error::unexpected files among the archives"; ls -la dist; exit 1; }
+
+      - name: Checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum ./*.tar.gz ./*.zip | sed 's|\./||' | tee SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      # A tag must never be moved. On the dispatch path the tag must still not exist (another
+      # release could have created it since the version was resolved); on the tag-push path
+      # it must still point at the commit that was built.
+      - name: The tag is still free, or still ours
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          existing="$(git ls-remote --tags "https://github.com/${{ github.repository }}" "refs/tags/${TAG}" "refs/tags/${TAG}^{}" | tail -1 | cut -f1)"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -n "$existing" ]; then echo "::error::tag ${TAG} appeared while this release was building; nothing was published"; exit 1; fi
+          else
+            if [ "$existing" != "$SHA" ]; then echo "::error::tag ${TAG} points at '${existing}', the archives were built from ${SHA}"; exit 1; fi
+          fi
+          if gh release view "$TAG" --repo "${{ github.repository }}" > /dev/null 2>&1; then
+            echo "::error::a release for ${TAG} already exists"; exit 1
+          fi
+
+      - name: Release notes header
+        run: |
+          bash scripts/release/notes.sh "$VERSION" "$TAG" "${{ github.repository }}" > notes.md
+          cat notes.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          tag_name: ${{ needs.version.outputs.tag }}
+          # Where the tag is created if it does not exist yet (dispatch path): the commit
+          # that was built. Ignored when the tag already exists (tag-push path).
+          target_commitish: ${{ needs.version.outputs.sha }}
+          name: Mutation ${{ needs.version.outputs.tag }}
+          prerelease: ${{ needs.version.outputs.prerelease == 'true' }}
+          body_path: notes.md
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: The published tag is the built commit
+        run: |
+          set -euo pipefail
+          published="$(git ls-remote --tags "https://github.com/${{ github.repository }}" "refs/tags/${TAG}" "refs/tags/${TAG}^{}" | tail -1 | cut -f1)"
+          if [ "$published" != "$SHA" ]; then
+            echo "::error::tag ${TAG} points at '${published}', but the release was built from ${SHA}. Investigate before anyone downloads it."
+            exit 1
+          fi
+          echo "Published ${TAG} at ${SHA}."

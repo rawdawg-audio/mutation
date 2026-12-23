@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/rawdawg-audio/mutation/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue. See SECURITY.md.
+  - name: Read the user guide first
+    url: https://github.com/rawdawg-audio/mutation/blob/main/docs/USER_GUIDE.md
+    about: The six operators and their controls, latency, the factory presets, preset files, installing and limits.
+  - name: Known open gates
+    url: https://github.com/rawdawg-audio/mutation/blob/main/PROGRESS.md
+    about: What has been verified, what has not been run yet, and the known limitations.
